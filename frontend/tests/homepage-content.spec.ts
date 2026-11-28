@@ -73,15 +73,15 @@ test("reference sections appear in order with the chosen company facts and proje
   await expect(page.locator(".home-capability-list li")).toHaveText(
     CAPABILITIES,
   );
-  await expect(page.locator(".home-service-card h3")).toHaveText([
+  await expect(page.locator(".home-service-row h3")).toHaveText([
     "Customization",
     "Quality Assurance",
     "Door Delivery",
   ]);
-  await expect(page.locator(".home-service-card").nth(1)).toContainText(
+  await expect(page.locator(".home-service-row").nth(1)).toContainText(
     "Inspection scope and acceptance criteria are agreed during quotation",
   );
-  await expect(page.locator(".home-service-card").nth(2)).toContainText(
+  await expect(page.locator(".home-service-row").nth(2)).toContainText(
     "shipping charges and the project schedule are confirmed in your quotation",
   );
   await expect(page.locator(".home-facts dd")).toHaveText(FACTS);

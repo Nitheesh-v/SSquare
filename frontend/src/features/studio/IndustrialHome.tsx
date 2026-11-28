@@ -22,7 +22,9 @@ import { HeroShowcase } from "@/features/products/HeroShowcase";
 import { useQuoteModal } from "@/hooks";
 import { COMPANY_INFO } from "@/lib/company-data";
 import { STUDIO_MATERIALS } from "./materials";
+import { ServiceBlueprint } from "./ServiceBlueprint";
 import "./home-content.css";
+import "./service-editorial.css";
 
 const MACHINED_COMPONENTS = "/images/ssquare/machined-components.jpg";
 const ALUMINIUM_TOOLING = "/images/ssquare/aluminium-tooling.jpg";
@@ -48,18 +50,21 @@ const CAPABILITIES = [
 const SERVICES = [
   {
     title: "Customization",
+    phase: "DEFINE",
     description:
       "Custom rubber, steel and aluminium products made around your drawings or samples, with material, geometry and finish selected for the application.",
     icon: Wrench,
   },
   {
     title: "Quality Assurance",
+    phase: "VERIFY",
     description:
       "Technical requirements are reviewed against your approved drawing or sample. Inspection scope and acceptance criteria are agreed during quotation.",
     icon: ShieldCheck,
   },
   {
     title: "Door Delivery",
+    phase: "COORDINATE",
     description:
       "Delivery is coordinated through DHL and FedEx. Destination coverage, shipping charges and the project schedule are confirmed in your quotation.",
     icon: Truck,
@@ -275,116 +280,196 @@ export function IndustrialHome() {
         id="our-services"
         className="studio-section home-services"
         aria-labelledby="services-heading"
+        data-design="service-ledger"
       >
         <div className="studio-shell">
+          <div className="home-service-topline" aria-hidden="true">
+            <span>S SQUARE / ENGINEERING SUPPORT</span>
+            <span className="home-service-path">
+              <span>SPECIFICATION</span>
+              <ArrowRight size={11} />
+              <span>COMPONENT</span>
+              <ArrowRight size={11} />
+              <span>DELIVERY</span>
+            </span>
+          </div>
           <div className="home-services-intro">
             <div>
-              <p className="studio-kicker light">Services</p>
-              <h2 id="services-heading" className="home-section-heading">
-                Our Services
-              </h2>
+              <p className="studio-kicker">Services</p>
+              <h2 id="services-heading">Our Services</h2>
             </div>
             <p>
               Practical support at every stage, from your first specification to
               dispatch.
             </p>
           </div>
-          <ol className="home-service-grid">
-            {SERVICES.map((service, index) => (
-              <li key={service.title} className="home-service-card">
-                <span className="home-service-number" aria-hidden="true">
-                  0{index + 1}.
-                </span>
-                <service.icon size={42} strokeWidth={1.3} aria-hidden="true" />
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="home-services-layout">
+            <ServiceBlueprint />
+            <ol className="home-service-ledger">
+              {SERVICES.map((service, index) => (
+                <li key={service.title} className="home-service-row">
+                  <span className="home-service-number" aria-hidden="true">
+                    0{index + 1}
+                  </span>
+                  <div className="home-service-content">
+                    <p className="home-service-phase" aria-hidden="true">
+                      {service.phase}
+                    </p>
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                  </div>
+                  <span className="home-service-symbol" aria-hidden="true">
+                    <service.icon size={24} strokeWidth={1.4} />
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
-      <section className="home-facts" aria-label="S Square at a glance">
-        <dl className="studio-shell home-facts-grid">
-          {COMPANY_FACTS.map((fact) => (
-            <div key={fact.label}>
-              <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
+      <section
+        className="home-facts"
+        aria-label="S Square at a glance"
+        data-design="technical-facts"
+      >
+        <div className="studio-shell">
+          <div className="home-facts-heading">
+            <span>S SQUARE / AT A GLANCE</span>
+            <span aria-hidden="true">PEOPLE. MATERIALS. PLACE.</span>
+          </div>
+          <dl className="home-facts-grid">
+            {COMPANY_FACTS.map((fact, index) => (
+              <div
+                key={fact.label}
+                className={index === 2 ? "home-fact-place" : undefined}
+              >
+                <span className="home-fact-index" aria-hidden="true">
+                  0{index + 1} /
+                </span>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
 
       <section
         id="quick-service"
         className="home-quick-service"
         aria-labelledby="quick-service-heading"
+        data-design="project-desk"
       >
-        <div className="home-quick-photos">
-          <div>
-            <SmartProductImage
-              src="/images/division-rubber.jpg"
-              fallbackSrc="/images/division-rubber.jpg"
-              illustrative
-              alt="Rubber seals, gaskets and molded components"
-              className="h-full w-full object-cover"
-            />
+        <div className="studio-shell">
+          <div className="home-contact-topline">
+            <span>A GOOD PART STARTS WITH A CONVERSATION.</span>
+            <Link href="/contact">
+              Get in touch <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
           </div>
-          <div>
-            <SmartProductImage
-              src={MACHINED_COMPONENTS}
-              fallbackSrc="/images/division-steel.jpg"
-              alt="Custom-machined metal component range"
-              className="h-full w-full object-cover"
-            />
+          <div className="home-contact-layout">
+            <div className="home-quick-copy">
+              <p className="studio-kicker">Quick Service on Your Needs</p>
+              <h2 id="quick-service-heading">
+                Call <span>{COMPANY_INFO.hours}</span>
+              </h2>
+              <p className="home-quick-description">
+                Reach out to our team for expert guidance and reliable support
+                on custom rubber, steel, and aluminium manufacturing.
+              </p>
+              <a
+                href={`tel:${COMPANY_INFO.phoneRaw}`}
+                className="home-quick-phone"
+              >
+                <span aria-hidden="true">
+                  <Phone size={22} />
+                </span>
+                {COMPANY_INFO.phone}
+              </a>
+              <div className="home-quick-actions">
+                <a
+                  href="/contact#quote"
+                  className="home-quick-quote"
+                  aria-haspopup="dialog"
+                  onClick={(event) => {
+                    // Preserve native navigation, new-tab shortcuts and the no-JS path.
+                    if (
+                      event.button !== 0 ||
+                      event.metaKey ||
+                      event.ctrlKey ||
+                      event.shiftKey ||
+                      event.altKey
+                    )
+                      return;
+                    event.preventDefault();
+                    openQuoteModal({
+                      division:
+                        "Rubber Products, Steel Products, Aluminium Products",
+                    });
+                  }}
+                >
+                  Request a Quote
+                  <span aria-hidden="true">
+                    <ArrowUpRight size={20} />
+                  </span>
+                </a>
+                <a
+                  href={`mailto:${COMPANY_INFO.emails.sales}`}
+                  className="home-quick-email"
+                >
+                  <Mail size={16} aria-hidden="true" />
+                  {COMPANY_INFO.emails.sales}
+                </a>
+              </div>
+              <p className="home-quick-location">
+                <MapPin size={14} aria-hidden="true" />
+                {COMPANY_INFO.address.locality}, {COMPANY_INFO.address.city},{" "}
+                {COMPANY_INFO.address.country}
+              </p>
+            </div>
+            <figure className="home-contact-materials">
+              <div className="home-contact-photo-label" aria-hidden="true">
+                <span>THE MATERIAL IS JUST THE BEGINNING.</span>
+                <Plus size={15} />
+              </div>
+              <div className="home-quick-photos">
+                <div className="home-contact-metal">
+                  <SmartProductImage
+                    src={MACHINED_COMPONENTS}
+                    fallbackSrc="/images/division-steel.jpg"
+                    alt="Custom-machined metal component range"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="home-contact-rubber">
+                  <SmartProductImage
+                    src="/images/division-rubber.jpg"
+                    fallbackSrc="/images/division-rubber.jpg"
+                    illustrative
+                    showPlaceholderBadge={false}
+                    alt="Rubber seals, gaskets and molded components"
+                    className="h-full w-full object-cover"
+                  />
+                  <span className="home-contact-rubber-note">
+                    RUBBER / ILLUSTRATIVE
+                  </span>
+                </div>
+              </div>
+              <figcaption>
+                <span>
+                  Your drawing.
+                  <br />
+                  Our starting point.
+                </span>
+                <span>
+                  RUBBER / STEEL
+                  <br />
+                  ALUMINIUM
+                </span>
+              </figcaption>
+            </figure>
           </div>
-          <p>RUBBER / STEEL / ALUMINIUM</p>
-        </div>
-        <div className="home-quick-copy">
-          <p className="studio-kicker">Quick Service on Your Needs</p>
-          <h2 id="quick-service-heading">Call {COMPANY_INFO.hours}</h2>
-          <p>
-            Reach out to our team for expert guidance and reliable support on
-            custom rubber, steel, and aluminium manufacturing.
-          </p>
-          <a href={`tel:${COMPANY_INFO.phoneRaw}`} className="home-quick-phone">
-            <Phone size={24} aria-hidden="true" />
-            {COMPANY_INFO.phone}
-          </a>
-          <div className="home-quick-actions">
-            <a
-              href="/contact#quote"
-              className="home-quick-quote"
-              aria-haspopup="dialog"
-              onClick={(event) => {
-                // Preserve native navigation, new-tab shortcuts and the no-JS path.
-                if (
-                  event.button !== 0 ||
-                  event.metaKey ||
-                  event.ctrlKey ||
-                  event.shiftKey ||
-                  event.altKey
-                )
-                  return;
-                event.preventDefault();
-                openQuoteModal({
-                  division:
-                    "Rubber Products, Steel Products, Aluminium Products",
-                });
-              }}
-            >
-              Request a Quote <ArrowRight size={16} aria-hidden="true" />
-            </a>
-            <a href={`mailto:${COMPANY_INFO.emails.sales}`}>
-              <Mail size={16} aria-hidden="true" />
-              {COMPANY_INFO.emails.sales}
-            </a>
-          </div>
-          <p className="home-quick-location">
-            <MapPin size={13} aria-hidden="true" />
-            {COMPANY_INFO.address.locality}, {COMPANY_INFO.address.city},{" "}
-            {COMPANY_INFO.address.country}
-          </p>
         </div>
       </section>
     </div>

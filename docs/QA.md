@@ -1,106 +1,101 @@
-# S Square — reference homepage content QA
+# S Square — service, facts and contact redesign QA
 
 Review date: **2026-11-23**
 
 Branch: `arena/8987795b-ssquare`
 
-## Request and company-detail decision
+Pushed baseline: `bde6578`
 
-The user supplied a full-page screenshot (`image-10.png`) and asked to put the same content on the homepage. The selected original four-slide **“Your Trusted Partner in Custom Metal & Rubber Solutions”** hero, restored in `64708b0`, is retained without changes to its component or stylesheet.
+## Request and scope
 
-The user explicitly chose **“Keep current company details”** when asked about conflicting counters and legacy service claims. The homepage therefore uses the existing company data: **20+ years of experience**, **three material disciplines**, and **Coimbatore, India**. It does not reproduce the screenshot's intermediate animated counts, older factory/client figures, 100% conformity language, or free worldwide 3–4-day delivery promise. Inspection scope, acceptance criteria, destination coverage, charges and scheduling remain project-specific quotation terms. These existing company details were selected by the user, not independently audited in this change.
+The user supplied `image-11.png` and `image-12.png` showing the existing Services, company-facts and Quick Service areas, and asked for a different, unique style rather than the existing website's layout.
 
-## Implemented scope
+Only those three homepage surfaces are redesigned:
 
-Homepage order:
+- **Services:** ivory/forest-green editorial ledger with three complete numbered rows, specification/verification/dispatch labels and a static engineering geometry study. This replaces the white-card grid on navy.
+- **Company facts:** left-aligned dark-green technical readouts with lime emphasis. Phones show two readouts plus a full-width location, not the former pastel strip or three stacked counters.
+- **Quick Service:** an open ivory project desk with large contact typography, a lime quote action, real email/phone links and overlapping material-photo prints. This replaces the edge-to-edge crimson/photo split.
 
-1. Existing original four-slide hero and trust strip.
-2. **About Us / Who We Are** — custom rubber, steel and aluminium manufacturing, industrial/commercial/OEM clients, tailor-made solutions and long-term partnerships; local machining photo and real `/about` link.
-3. **Explore Our Products** — Aluminium Products, Steel Products, Rubber Products, in the reference's order and linked to their existing division pages.
-4. **What We Do** — the reference's four manufacturing capabilities, specification-led supporting copy, local aluminium-tooling photo and `/about` link.
-5. **Our Services** — numbered Customization, Quality Assurance and Door Delivery cards with the selected current terms.
-6. Static company-facts band — no counting animation or intermediate values.
-7. Split photography/crimson **Quick Service on Your Needs / Call Monday – Saturday** — genuine phone/email, Peelamedu location and progressively enhanced quote link.
-8. Existing shared company/footer description, quick links, genuine address and contacts.
+The original four-slide **“Your Trusted Partner in Custom Metal & Rubber Solutions”** hero, trust strip, About Us, products, What We Do, shared navigation/footer and inner pages are retained. The service descriptions, approved current facts (**20+ years / 03 material disciplines / Coimbatore, India**), Monday–Saturday hours, genuine contacts and project-specific inspection/delivery terms are unchanged. Those business details were previously selected by the user, not independently audited here.
 
-This content replaces the former lower homepage study, process and project/contact panel. The contained `ComponentInspector` source is retained but no longer mounted. No canvas, travelling object, intro, particle sequence or project brief is mounted on the homepage. The full 3D experience remains unchanged at `/material-experience`, accessible from the existing footer; the detailed aluminium story remains on `/products/aluminium`.
+No animation package, count-up, canvas, travelling object, new photo asset, font or dependency is added. The SVG is decorative, static and visibly labelled **“Illustrative Engineering Study / Not a Production Drawing.”** The contact rubber image has an always-visible **“Rubber / Illustrative”** caption; official-photo failure retains the shared labelled illustration fallback.
 
-Implementation: `frontend/src/features/studio/IndustrialHome.tsx` and new scoped `home-content.css`. No changes to shared `studio.css`, header/footer, company data, shared material metadata, photo assets, RFQ transport/storage, backend, product routes or full-journey source/models. The existing material-card reveal/photo-plane enhancement and shared pause remain; new editorial, service, facts and contact sections introduce no animation.
+## Implementation and preservation evidence
 
-## Content and interaction checks
+- `frontend/src/features/studio/IndustrialHome.tsx`: new markup for the requested three surfaces; the existing progressive quote handler is retained.
+- `service-editorial.css`: scoped lower-homepage layout, typography, palette and responsive rules.
+- `ServiceBlueprint.tsx`: static SVG geometry study, with no browser/rendering loop.
+- `home-content.css`: obsolete service/facts/contact rules removed; earlier editorial rules retained.
+- `home-service-design.spec.ts`: new ledger, static/readout layout and keyboard quotation coverage. Existing content assertions use the new service-row selector without weakening their copy, terms or factual checks.
 
-- Exact new section order, three product headings, four capabilities, three service headings and current facts are asserted in the new homepage suite. Changing the hero slide does not filter or change the lower content.
-- Both About links and all three product-card destinations reach the real existing pages. No commerce/account/admin route is reintroduced.
-- The machining/tooling images reuse local copies from S Square's published site. Rubber imagery is visibly labelled illustrative. Deliberately unavailable official photos fall back to local illustrations with labels rather than a broken or falsely attributed image. Asset provenance remains in `frontend/public/images/ssquare/README.md`.
-- Quick Service phone/email links use the genuine company details. The quote link has a native `/contact#quote` destination; ordinary activation with JavaScript opens the existing RFQ dialog with all three material divisions prefilled and editable. Escape closes it and restores focus. New-tab/modifier behavior is not intercepted by the implementation.
-- Without JavaScript, all new headings, copy, capabilities, product links, company facts and Quick Service contact/quote links remain available. Existing hero catalog/phone/quote-page links remain usable; inert slideshow controls are hidden.
-- The original four-slide navigation, wrapping arrows, keyboard selection, contextual RFQs, 5.5-second autoplay, shared pause, live reduced-motion response and hover/focus/menu/dialog/offscreen/hidden-tab suspension are regression-tested.
+A source comparison against `bde6578` found the markup from `HeroShowcase` through What We Do **byte-identical**. A PostCSS comparison found all **40 earlier-homepage selector/media/declaration sets identical**. Before documentation updates, **155 of the 158 previously tracked files were byte-identical**; only the homepage composition, its old stylesheet and its content-test selector changed among existing files. Three new implementation/test files are added.
+
+The selected hero's component/CSS, shared `studio.css`, company/material data, header/footer, all images, product/inner routes, RFQ transport/storage, package manifests/lockfiles, backend and all existing 3D sources/models are untouched. The latest pushed `ThreeEngineeringScene`, `SSQ3DScrollHero` and `src/three` files are also retained unchanged and are not newly mounted. The full experience remains at `/material-experience`; the detailed aluminium story remains at `/products/aluminium`.
 
 ## Build and dependency checks
 
-| Check                              | Result                                              |
-| ---------------------------------- | --------------------------------------------------- |
-| Frontend `npm run typecheck`       | Pass                                                |
-| Frontend `npm run build`           | Pass — Next.js 15.5.29, 19 generated static pages   |
-| Homepage framework estimate        | 8.14 kB route / 119 kB first-load JS; 103 kB shared |
-| Full experience framework estimate | 9.16 kB route / 120 kB first-load JS                |
-| Fresh frontend `npm audit`         | 0 findings, including development dependencies      |
-| Formatting / `git diff --check`    | Pass                                                |
-| Dependencies and lockfiles         | Unchanged                                           |
+| Check                                      | Result                                              |
+| ------------------------------------------ | --------------------------------------------------- |
+| Frontend `npm ci`                          | Pass, existing lockfile retained                    |
+| `npm run typecheck`                        | Pass                                                |
+| `npm run build`                            | Pass — Next.js 15.5.29, 19 generated static pages   |
+| Homepage framework estimate                | 9.42 kB route / 120 kB first-load JS; 103 kB shared |
+| Full experience framework estimate         | 9.16 kB route / 120 kB first-load JS                |
+| Fresh frontend `npm audit`                 | 0 findings, including development dependencies      |
+| Formatting / `git diff --check`            | Pass                                                |
+| Dependencies, lockfiles, photo/font assets | Unchanged                                           |
 
-Fonts remain locally served through Fontsource. Poppins remains scoped to the hero; Inter, Barlow Condensed and IBM Plex Mono supply the lower editorial presentation. Bundle estimates are framework output, not Lighthouse results or hardware-performance guarantees.
+The new surfaces use the already-installed Inter and IBM Plex Mono faces; the selected hero retains Poppins. Framework bundle estimates are not Lighthouse or hardware-performance results.
 
-## Fresh production-build browser regression run
+## Fresh production-build browser regression
 
-The final run of all **four affected suites** completed **107 passes, 17 intentional skips and zero failures**, one worker, approximately **5.9 minutes**:
+All **five affected suites** passed in a single final run: **119 passed, 17 intentionally skipped, zero failures**, one worker, approximately **6.0 minutes**.
 
+- [`home-service-design.spec.ts`](../frontend/tests/home-service-design.spec.ts)
 - [`homepage-content.spec.ts`](../frontend/tests/homepage-content.spec.ts)
 - [`original-slideshow.spec.ts`](../frontend/tests/original-slideshow.spec.ts)
 - [`studio-pages.spec.ts`](../frontend/tests/studio-pages.spec.ts)
 - [`industrial-site.spec.ts`](../frontend/tests/industrial-site.spec.ts)
 
-| Project              | Viewport        | Result                            |
-| -------------------- | --------------- | --------------------------------- |
-| Desktop              | 1440 × 1000     | 29 pass, 2 skip                   |
-| Tablet / touch       | 768 × 1024      | 26 pass, 5 skip                   |
-| Mobile / touch       | 390 × 844       | 26 pass, 5 skip                   |
-| Small mobile / touch | 320 × 844       | 26 pass, 5 skip                   |
-| **Total**            | Production site | **107 pass, 17 skip, 0 failures** |
+| Project              | Viewport         | Result                            |
+| -------------------- | ---------------- | --------------------------------- |
+| Desktop              | 1440 × 1000      | 32 pass, 2 skip                   |
+| Tablet / touch       | 768 × 1024       | 29 pass, 5 skip                   |
+| Mobile / touch       | 390 × 844        | 29 pass, 5 skip                   |
+| Small mobile / touch | 320 × 844        | 29 pass, 5 skip                   |
+| **Total**            | Production build | **119 pass, 17 skip, 0 failures** |
 
-Skips: **eight explicitly disabled RFQ-write cases** and **nine duplicate supplemental-layout invocations**. Three five-size matrices each run once in the desktop project: original slides/controls, new homepage content/actions, and inner-page layouts. Storage and actual notification delivery were not re-tested; no live enquiry was submitted.
+Skips are **eight disabled real RFQ-write cases** and **nine duplicate supplemental-layout invocations**. The original-slide, homepage-content and inner-page five-size matrices each run once in the desktop project. No real enquiry is submitted.
 
-Additional regression coverage includes public and removed routes, legacy redirects, navigation/dialog keyboard focus, catalog filters/quick specs/prefills, mocked RFQ failure retention, and the detailed aluminium story's lazy loading, live reduced motion and unavailable-WebGL alternative. Former homepage-only inspector tests are replaced with the requested content coverage because that surface is no longer mounted.
+Coverage includes:
 
-Axe found **zero WCAG 2 A/AA / 2.1 AA tagged violations** on the checked core/inner pages and open quote dialog in all four projects. No application `pageerror` events occurred. This is automated subset coverage, not accessibility-conformance certification.
+- Three vertically aligned service rows, complete safe descriptions and correct drawing visibility/disclosure.
+- Static current company facts, desktop three-column and phone two-plus-one arrangements, and no new-section animations or homepage canvas even with ordinary motion preferences.
+- Native contact/quote destinations, keyboard and pointer RFQ opening, editable three-division prefill, Escape/focus restoration, and zero submissions on opening. The implementation still preserves modifier/new-tab navigation.
+- Existing homepage content order/copy, About/product destinations, local photo loading, labelled failure alternatives and no-JavaScript content/contact/quote paths.
+- Original slideshow selectors, wrapping arrows, keyboard controls, 5.5-second autoplay, pause, offscreen/hidden-tab/menu/dialog suspension and live reduced motion.
+- Public/removed routes, legacy redirects, catalog filters/quick specs, mocked RFQ failure retention and detailed aluminium-story motion/fallback behavior.
+- **Zero axe WCAG 2 A/AA / 2.1 AA tagged violations** on the checked core/inner pages and quote dialog across all projects. No application `pageerror` events occurred. Automated subset checks do not establish accessibility conformance.
 
-The unchanged dedicated `material-journey.spec.ts` animation suite was **not rerun for this content change**. Public-route and inner-page axe smoke checks include `/material-experience`; its source/models and detailed regression tests remain unchanged.
+The unchanged dedicated `material-journey.spec.ts` animation suite was **not rerun**. Public-route and inner-page axe checks include `/material-experience`; its source/models and detailed tests are unchanged.
 
-## Visual and responsive supplement
+## Visual and responsive review
 
-Layout/image checks cover **1440 × 900, 768 × 1024, 390 × 844, 320 × 844 and 844 × 390**:
+Final layout/image checks and section captures cover **1440 × 900, 390 × 844, 320 × 844, 768 × 1024 and 844 × 390**. Every size had document width equal to viewport width, loaded visible section images, no application errors, zero new-section animations and no homepage canvas.
 
-- One homepage and one selected hero; no horizontal overflow or clipped new headings/contact actions.
-- Active local images loaded at every size; labelled fallback behavior also has dedicated tests.
-- Readable stacked editorial/service/facts/contact layouts on smaller widths.
-- Static facts and no new-section animations under reduced motion; no homepage canvas, including after scrolling to Quick Service.
+Desktop and phone captures were inspected for the new ledger/readouts/contact desk and the phone quotation/email layout. The engineering figure is omitted below 901 px while all service information remains visible. The sample-photo prints reflow beneath contact details. The sticky header is hidden only in section screenshots to prevent it covering the crop; separate viewport captures retain it. Very tall full-page mobile captures are not used as visual evidence because of the headless compositor artifacts previously observed in this environment.
 
-Desktop and phone section/viewport screenshots were inspected, including native footer contact links. Very tall headless full-page mobile captures showed compositor artifacts; phone review used section/viewport captures and DOM structure checks instead of treating those artifacts as duplicated page content. Screenshot artifacts are not application assets.
-
-Logs, layout/image reports and review captures are in ignored `.cache/qa/homepage-content/`. Emulated touch, SwiftShader rendering, controlled-clock and synthetic visibility tests do not replace real devices, browsers or assistive-technology review.
+Review captures, layout/image checks, baseline hashes and the final regression log are in ignored `.cache/qa/unique-service/`. Software-rendered Chromium, emulated touch, controlled-clock and synthetic visibility/WebGL tests do not replace real-device/browser/assistive-technology review.
 
 ## RFQ and production safety
 
-Outbound email/webhooks were disabled, the optional backend remained offline, and `QA_ALLOW_RFQ_WRITES=0` was explicit. The new Quick Service interaction test blocks/counts any quote POST and confirms zero submissions from opening/editing/closing the dialog. The frontend fallback log remains **0 bytes**, mode **0600**. RFQ transport/storage implementation and backend enquiry data were not changed.
+Preview email/webhooks are explicitly disabled and the optional backend is offline. `QA_ALLOW_RFQ_WRITES=0` is explicit. Quote-opening tests intercept/count any submission and confirm none. **No local frontend inquiry log was created.** No RFQ transport/storage implementation or backend enquiry data is changed.
 
-**Saved is not delivered.** Local files are not durable production CRM storage; provider acceptance does not establish inbox receipt. Durable retention, actual notification receipt, shared rate limiting, monitoring, access controls and backups remain separate launch requirements.
+Saved is not delivered; provider acceptance does not prove inbox receipt, and local files are not a durable production CRM. Actual notification receipt, durable retention, shared rate limiting, privacy/legal wording, monitoring, access controls and backups remain launch requirements.
 
-### Unchanged backend gate
+The optional inherited NestJS 10 backend still has its **previously recorded** dependency gate: **26 overall findings (11 high, 12 moderate, 3 low)** and **12 production findings (7 high, 5 moderate)**. It was not re-audited or remediated for this visual change. Do not publicly deploy it before remediation and regression testing. A clean frontend audit does not resolve that gate.
 
-Do not publicly deploy the optional inherited NestJS 10 backend until dependency remediation and regression testing. Its previously recorded audit has **26 findings overall (11 high, 12 moderate, 3 low)** and **12 production findings (7 high, 5 moderate)**. This homepage content change did not re-audit or remediate that service. The fresh frontend audit does not resolve those findings.
-
-### Remaining human checks
-
-Visual approval of the adapted homepage; company-approved photography/CAD and usage permissions; Safari/iOS, Firefox, Android, assistive technology and a real lower-powered phone. Actual provider acceptance **and inbox receipt**, durable production retention, privacy/legal wording, secure deployment and operational monitoring remain launch gates.
+Human approval of the new design, company imagery/CAD usage permissions, Safari/iOS, Firefox, Android, assistive technology and a real lower-powered phone remain outstanding checks.
 
 ## Reproduce
 
@@ -110,12 +105,12 @@ npm ci
 npx playwright install chromium
 npm run typecheck
 npm run build
-# Start the production site separately, then run this change's regression suites:
-QA_ALLOW_RFQ_WRITES=0 npx playwright test tests/homepage-content.spec.ts tests/original-slideshow.spec.ts tests/studio-pages.spec.ts tests/industrial-site.spec.ts
-# The complete repository suite, including the dedicated full journey:
+# Start the production site separately, then run the affected suites:
+QA_ALLOW_RFQ_WRITES=0 npx playwright test tests/home-service-design.spec.ts tests/homepage-content.spec.ts tests/original-slideshow.spec.ts tests/studio-pages.spec.ts tests/industrial-site.spec.ts
+# Complete repository suite, including the dedicated full journey:
 npm run test:e2e
 ```
 
-Playwright reuses an existing local server by default or starts a dev server. `QA_BASE_URL` targets an isolated preview; `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` supports a custom Chromium binary. Enable actual RFQ-write tests only on an isolated instance with outbound notifications disabled, never against a live inbox.
+Playwright reuses an existing local server by default or starts a dev server. `QA_BASE_URL` targets an isolated preview; `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` supports a custom Chromium binary. Enable RFQ-write tests only on an isolated instance with outbound notifications disabled, never against a live sales inbox.
 
-See [README](../README.md), [launch checklist](LAUNCH-CHECKLIST.md), `.env.example` files and [asset provenance](../frontend/public/images/ssquare/README.md). Secrets, runtime enquiries, builds, dependencies, traces and screenshots remain excluded from Git.
+See [README](../README.md), [launch checklist](LAUNCH-CHECKLIST.md) and [asset provenance](../frontend/public/images/ssquare/README.md). Secrets, enquiries, builds, dependencies, traces and screenshots stay excluded from Git.
