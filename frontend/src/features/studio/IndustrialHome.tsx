@@ -16,13 +16,14 @@ import {
   Truck,
   Wrench,
 } from "lucide-react";
-import { Reveal, useReducedMotion } from "@/components/shared/MotionPrimitives";
+import { useReducedMotion } from "@/components/shared/MotionPrimitives";
 import { SmartProductImage } from "@/components/shared/SmartProductImage";
 import { HeroShowcase } from "@/features/products/HeroShowcase";
 import { useQuoteModal } from "@/hooks";
 import { COMPANY_INFO } from "@/lib/company-data";
 import { STUDIO_MATERIALS } from "./materials";
 import { ServiceBlueprint } from "./ServiceBlueprint";
+import { useHomeScrollReveals } from "./useHomeScrollReveals";
 import "./home-content.css";
 import "./service-editorial.css";
 
@@ -87,9 +88,11 @@ export function IndustrialHome() {
   const [paused, setPaused] = useState(false);
   const reduced = useReducedMotion();
   const { openQuoteModal } = useQuoteModal();
+  const scrollReveals = useHomeScrollReveals({ paused, reduced });
 
   return (
     <div
+      ref={scrollReveals}
       className="studio-home"
       data-testid="industrial-home"
       data-motion-paused={paused || reduced}
@@ -119,7 +122,7 @@ export function IndustrialHome() {
         aria-labelledby="about-heading"
       >
         <div className="studio-shell home-editorial-grid">
-          <div className="home-editorial-copy">
+          <div className="home-editorial-copy" data-scroll-reveal="left">
             <p className="studio-kicker">About Us</p>
             <h2 id="about-heading" className="home-section-heading">
               Who We Are
@@ -148,7 +151,7 @@ export function IndustrialHome() {
               More About Us <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
-          <figure className="home-editorial-figure">
+          <figure className="home-editorial-figure" data-scroll-reveal="right">
             <div className="home-editorial-photo">
               <SmartProductImage
                 src={MACHINED_COMPONENTS}
@@ -171,7 +174,7 @@ export function IndustrialHome() {
         aria-labelledby="materials-heading"
       >
         <div className="studio-shell">
-          <div className="home-products-intro">
+          <div className="home-products-intro" data-scroll-reveal="up">
             <p className="studio-kicker">Rubber / Steel / Aluminium</p>
             <h2 id="materials-heading">Explore Our Products</h2>
             <p>
@@ -181,11 +184,11 @@ export function IndustrialHome() {
           </div>
           <div className="studio-material-grid">
             {HOME_PRODUCTS.map((item, i) => (
-              <Reveal
-                paused={paused}
+              <div
                 key={item.slug}
-                delay={i * 65}
                 className="studio-material-card"
+                data-scroll-reveal={["left", "up", "right"][i]}
+                data-reveal-delay={i * 90}
               >
                 <Link
                   href={`/products/${item.slug}`}
@@ -219,7 +222,7 @@ export function IndustrialHome() {
                     <ArrowRight size={17} aria-hidden="true" />
                   </Link>
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
@@ -231,7 +234,7 @@ export function IndustrialHome() {
         aria-labelledby="capabilities-heading"
       >
         <div className="studio-shell home-editorial-grid">
-          <div className="home-editorial-copy">
+          <div className="home-editorial-copy" data-scroll-reveal="right">
             <p className="studio-kicker">From your drawing to your component</p>
             <h2 id="capabilities-heading" className="home-section-heading">
               What We Do
@@ -259,7 +262,7 @@ export function IndustrialHome() {
               More About Us <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
-          <figure className="home-editorial-figure">
+          <figure className="home-editorial-figure" data-scroll-reveal="left">
             <div className="home-editorial-photo">
               <SmartProductImage
                 src={ALUMINIUM_TOOLING}
@@ -293,7 +296,7 @@ export function IndustrialHome() {
               <span>DELIVERY</span>
             </span>
           </div>
-          <div className="home-services-intro">
+          <div className="home-services-intro" data-scroll-reveal="up">
             <div>
               <p className="studio-kicker">Services</p>
               <h2 id="services-heading">Our Services</h2>
@@ -307,7 +310,12 @@ export function IndustrialHome() {
             <ServiceBlueprint />
             <ol className="home-service-ledger">
               {SERVICES.map((service, index) => (
-                <li key={service.title} className="home-service-row">
+                <li
+                  key={service.title}
+                  className="home-service-row"
+                  data-scroll-reveal={index % 2 === 0 ? "right" : "left"}
+                  data-reveal-delay={index * 70}
+                >
                   <span className="home-service-number" aria-hidden="true">
                     0{index + 1}
                   </span>
@@ -334,7 +342,7 @@ export function IndustrialHome() {
         data-design="technical-facts"
       >
         <div className="studio-shell">
-          <div className="home-facts-heading">
+          <div className="home-facts-heading" data-scroll-reveal="up">
             <span>S SQUARE / AT A GLANCE</span>
             <span aria-hidden="true">PEOPLE. MATERIALS. PLACE.</span>
           </div>
@@ -343,6 +351,8 @@ export function IndustrialHome() {
               <div
                 key={fact.label}
                 className={index === 2 ? "home-fact-place" : undefined}
+                data-scroll-reveal={index === 1 ? "down" : "up"}
+                data-reveal-delay={index * 90}
               >
                 <span className="home-fact-index" aria-hidden="true">
                   0{index + 1} /
@@ -362,14 +372,14 @@ export function IndustrialHome() {
         data-design="project-desk"
       >
         <div className="studio-shell">
-          <div className="home-contact-topline">
+          <div className="home-contact-topline" data-scroll-reveal="up">
             <span>A GOOD PART STARTS WITH A CONVERSATION.</span>
             <Link href="/contact">
               Get in touch <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
           <div className="home-contact-layout">
-            <div className="home-quick-copy">
+            <div className="home-quick-copy" data-scroll-reveal="left">
               <p className="studio-kicker">Quick Service on Your Needs</p>
               <h2 id="quick-service-heading">
                 Call <span>{COMPANY_INFO.hours}</span>
@@ -428,7 +438,11 @@ export function IndustrialHome() {
                 {COMPANY_INFO.address.country}
               </p>
             </div>
-            <figure className="home-contact-materials">
+            <figure
+              className="home-contact-materials"
+              data-scroll-reveal="right"
+              data-reveal-delay={120}
+            >
               <div className="home-contact-photo-label" aria-hidden="true">
                 <span>THE MATERIAL IS JUST THE BEGINNING.</span>
                 <Plus size={15} />

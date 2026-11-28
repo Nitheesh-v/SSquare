@@ -90,11 +90,13 @@ test("reference sections appear in order with the chosen company facts and proje
   );
   await page.locator(".home-facts").scrollIntoViewIfNeeded();
   await expect(page.locator(".home-facts dd")).toHaveText(FACTS);
-  expect(
-    await page
-      .locator(".home-facts")
-      .evaluate((node) => node.getAnimations({ subtree: true }).length),
-  ).toBe(0);
+  await expect
+    .poll(() =>
+      page
+        .locator(".home-facts")
+        .evaluate((node) => node.getAnimations({ subtree: true }).length),
+    )
+    .toBe(0);
   await noOverflow(page);
 });
 
@@ -290,6 +292,25 @@ test("without JavaScript every reference section and the native quick-service qu
   await expect(staticPage.locator(".studio-material-card h3")).toHaveText(
     PRODUCTS,
   );
+  const concealed = await staticPage
+    .locator("[data-scroll-reveal]")
+    .evaluateAll((nodes) =>
+      nodes
+        .filter((node) => {
+          const style = getComputedStyle(node);
+          return (
+            style.display !== "none" &&
+            (style.opacity !== "1" ||
+              style.visibility !== "visible" ||
+              style.translate !== "none")
+          );
+        })
+        .map((node) => node.className),
+    );
+  expect(
+    concealed,
+    "No-JavaScript content must not depend on a reveal",
+  ).toEqual([]);
   await noOverflow(staticPage);
   await staticPage
     .locator("#quick-service")

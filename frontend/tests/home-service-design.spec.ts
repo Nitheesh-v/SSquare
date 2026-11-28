@@ -7,9 +7,10 @@ test.beforeEach(async ({ page }) => {
 });
 test.afterEach(() => expect(errors, "Application runtime errors").toEqual([]));
 
-test("the service ledger presents three complete rows beside a static, disclosed drawing", async ({
+test("the service ledger retains its layout and disclosed drawing with reduced motion", async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const section = page.locator("#our-services");
   await section.scrollIntoViewIfNeeded();
@@ -47,9 +48,10 @@ test("the service ledger presents three complete rows beside a static, disclosed
   );
 });
 
-test("technical facts stay static and reflow into two readouts plus a full-width place on phones", async ({
+test("technical facts keep their fixed values and phone layout with reduced motion", async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const section = page.locator(".home-facts");
   await section.scrollIntoViewIfNeeded();

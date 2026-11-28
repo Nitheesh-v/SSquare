@@ -1,5 +1,5 @@
 /* Homepage content from the company reference. Keep the selected hero and
-   shared inner-page styles independent; new business facts are static. */
+   shared inner-page styles independent; fact values never count up. */
 .home-about,
 .home-capabilities {
   background: #fff;

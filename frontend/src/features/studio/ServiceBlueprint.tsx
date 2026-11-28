@@ -3,7 +3,7 @@ const BOLT_ANGLES = [0, 60, 120, 180, 240, 300];
 /** Decorative, static geometry study — never a production drawing or a 3D scene. */
 export function ServiceBlueprint() {
   return (
-    <figure className="home-service-blueprint">
+    <figure className="home-service-blueprint" data-scroll-reveal="left">
       <div className="service-blueprint-label" aria-hidden="true">
         <span>DETAIL / A</span>
         <span>DRAWING TO COMPONENT</span>

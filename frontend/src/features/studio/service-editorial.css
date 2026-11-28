@@ -1,5 +1,5 @@
-/* A static engineering ledger, technical fact panel and project desk.
-   Scoped to the three requested homepage sections; no new motion or fonts. */
+/* Engineering ledger, fixed-value fact panel and project desk.
+   Layout stays static; useHomeScrollReveals adds optional one-shot entrances. */
 .home-services {
   --service-ink: #233e32;
   --service-muted: #526153;
