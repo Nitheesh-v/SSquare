@@ -1,0 +1,441 @@
+/* ==========================================================================
+   Services — sticky 3D journey
+   Follows the user's Ssquare Drive video / pasted HTML: a 270vh section with
+   one full-viewport stage, scroll-driven truck, drag-to-orbit Three.js canvas,
+   a progress HUD and three switching service cards.
+   ========================================================================== */
+
+.ar-home .home-services.ssq-service-section {
+  --ssq-brand: #e8503a;
+  --service-header-h: 112px;
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  height: 270vh;
+  min-height: 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0a1324;
+  color: #fff;
+}
+.ar-home .ssq-service-section::before,
+.ar-home .ssq-service-section::after {
+  display: none;
+}
+.ssq-service-stage {
+  position: sticky;
+  top: var(--service-header-h, 112px);
+  height: calc(100svh - var(--service-header-h, 112px));
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0a1324;
+}
+.ssq-service-blueprint {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(125, 165, 215, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 165, 215, 0.09) 1px, transparent 1px);
+  background-size: 54px 54px;
+  opacity: 0.55;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 82%);
+}
+.ssq-service-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 15, 28, 0.93) 0%,
+    rgba(8, 15, 28, 0.42) 22%,
+    rgba(8, 15, 28, 0.14) 48%,
+    rgba(8, 15, 28, 0.72) 74%,
+    rgba(8, 15, 28, 0.97) 100%
+  );
+}
+
+/* ── Top HUD ───────────────────────────────────────────────────────────── */
+.ssq-service-hud,
+.ssq-service-bottom {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+.ssq-service-hud {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: clamp(18px, 3.4vh, 36px);
+}
+.ssq-service-kicker {
+  margin: 0;
+  color: var(--ssq-brand);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+}
+.ar-home .ssq-service-title {
+  margin: 2px 0 0;
+  color: #fff;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(36px, 4.6vw, 60px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.ar-home .ssq-service-title::after {
+  display: none;
+}
+.ssq-service-rule {
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 12px;
+  background: var(--ssq-brand);
+}
+.ssq-service-hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  background: rgba(7, 14, 27, 0.75);
+  color: #cbd5e1;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+}
+.ssq-service-hud-chip svg {
+  color: var(--ssq-brand);
+  flex: 0 0 auto;
+}
+.ssq-service-hud-chip b {
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ── Bottom progress + cards ───────────────────────────────────────────── */
+.ssq-service-bottom {
+  padding-bottom: clamp(18px, 3.2vh, 34px);
+}
+.ssq-service-track {
+  height: 4px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.ssq-service-track i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #38bdf8, #34d399, var(--ssq-brand));
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+}
+.ar-home .ssq-service-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ar-home .ssq-service-cards > li {
+  min-width: 0;
+}
+.ar-home .ssq-service-cards .home-service-card {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  padding: 18px 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  background: rgba(10, 19, 36, 0.78);
+  color: rgba(255, 255, 255, 0.82);
+  text-align: left;
+  transform: none;
+  backdrop-filter: blur(12px);
+  transition:
+    transform 0.3s var(--ar-out),
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+.ar-home .ssq-service-cards .home-service-card:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-3px);
+}
+.ar-home .ssq-service-cards .home-service-card[data-active="true"] {
+  border-color: var(--ssq-brand);
+  background: #fff;
+  color: #101828;
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.85);
+  transform: translateY(-7px);
+}
+.ar-home .ssq-service-cards .home-service-card[data-active="true"]:hover {
+  transform: translateY(-9px);
+}
+.ssq-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ssq-card-top b {
+  color: var(--ssq-brand);
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.ssq-card-top em {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.home-service-card[data-active="true"] .ssq-card-top em {
+  background: rgba(232, 80, 58, 0.1);
+  color: var(--ssq-brand);
+}
+.ssq-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.ssq-card-icon {
+  display: grid;
+  flex: 0 0 36px;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ssq-brand);
+}
+.home-service-card[data-active="true"] .ssq-card-icon {
+  background: var(--ssq-brand);
+  color: #fff;
+}
+.ar-home .ssq-service-cards .home-service-card h3 {
+  margin: 0;
+  color: inherit;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(17px, 1.6vw, 22px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.ar-home .ssq-service-cards .home-service-card p {
+  max-width: none;
+  margin: 11px 0 0;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.home-service-card[data-active="true"] p {
+  color: #475467;
+}
+
+/* Over a live WebGL canvas, backdrop-filter means the browser re-blurs the
+   scene on every rendered frame. The cards get an opaque-enough fill instead. */
+/* Only the inactive cards: the active card keeps its white treatment. */
+.ssq-service-section[data-stage-mode="3d"]
+  .ssq-service-cards
+  .home-service-card:not([data-active="true"]) {
+  backdrop-filter: none;
+  background: rgba(10, 19, 36, 0.94);
+}
+.ssq-service-section[data-stage-mode="3d"] .ssq-service-hud-chip {
+  backdrop-filter: none;
+  background: rgba(7, 14, 27, 0.92);
+}
+
+/* ── Continuous 3D stage ──────────────────────────────────────────────── */
+.ssq-service-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+.ssq-stage-3d {
+  position: absolute;
+  inset: 0;
+  /* Drag inspects the scene; vertical panning still belongs to the page. */
+  touch-action: pan-y;
+  cursor: grab;
+}
+.ssq-stage-3d:active {
+  cursor: grabbing;
+}
+.ssq-stage-3d canvas,
+.ssq-stage-canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: pan-y;
+  outline: none;
+}
+/* The 3D scene already carries its own depth; soften the photo-frame scrim. */
+.ssq-service-section[data-stage-mode="3d"] .ssq-service-gradient {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 15, 28, 0.88) 0%,
+    rgba(8, 15, 28, 0.2) 24%,
+    rgba(8, 15, 28, 0.06) 52%,
+    rgba(8, 15, 28, 0.62) 76%,
+    rgba(8, 15, 28, 0.96) 100%
+  );
+}
+.ssq-service-section[data-stage-mode="3d"] .ssq-service-blueprint {
+  opacity: 0.34;
+}
+
+/* ── HUD right rail ───────────────────────────────────────────────────── */
+.ssq-service-hud-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.ssq-stage-rail {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ssq-stage-rail li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(203, 213, 225, 0.55);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  transition: color 0.35s ease;
+}
+.ssq-stage-rail li i {
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+.ssq-stage-rail li[data-on="true"] {
+  color: #fff;
+}
+.ssq-stage-rail li[data-on="true"] i {
+  background: var(--ssq-brand);
+  border-color: var(--ssq-brand);
+  box-shadow: 0 0 0 3px rgba(232, 80, 58, 0.22);
+  transform: scale(1.15);
+}
+.ssq-hint-short { display: none; }
+
+/* ── Cinematic frame stack ─────────────────────────────────────────────── */
+.ssq-service-frames {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #0a1324;
+}
+.ssq-service-frames img {
+  position: absolute;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  object-fit: cover;
+  transform-origin: 50% 45%;
+  filter: saturate(1.02) contrast(1.04);
+  will-change: opacity, transform;
+  transition: opacity 0.28s linear;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .ar-home .home-services.ssq-service-section { height: 240vh; }
+  .ssq-hint-full { display: none; }
+  .ssq-hint-short { display: inline; }
+  .ssq-stage-rail { gap: 9px; }
+  .ssq-stage-rail li { font-size: 8.5px; letter-spacing: 0.1em; }
+  .ssq-stage-rail li span { display: none; }
+  .ar-home .ssq-service-title { font-size: clamp(30px, 6vw, 46px); }
+  .ar-home .ssq-service-cards { gap: 8px; }
+  .ar-home .ssq-service-cards .home-service-card { padding: 12px 10px 14px; }
+  .ssq-card-head { margin-top: 10px; gap: 7px; }
+  .ssq-card-icon { flex-basis: 30px; width: 30px; height: 30px; border-radius: 8px; }
+  .ar-home .ssq-service-cards .home-service-card h3 { font-size: 14px; }
+  .ar-home .ssq-service-cards .home-service-card p { font-size: 10px; line-height: 1.45; }
+}
+@media (max-width: 600px) {
+  .ssq-service-hud { padding-top: 14px; gap: 10px; }
+  .ssq-service-hud-right { gap: 7px; }
+  .ssq-stage-rail { gap: 7px; }
+  .ssq-stage-rail li { font-size: 7.5px; letter-spacing: 0.06em; }
+  .ssq-stage-rail li i { width: 5px; height: 5px; }
+  .ssq-service-hud-chip { padding: 6px 8px; }
+  .ar-home .ssq-service-title { font-size: 27px; }
+  .ssq-service-rule { width: 38px; height: 3px; margin-top: 8px; }
+  .ssq-service-bottom { padding-bottom: 14px; }
+  .ssq-service-track { height: 3px; margin-bottom: 9px; }
+  .ar-home .ssq-service-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .ar-home .ssq-service-cards .home-service-card { padding: 8px 7px; border-radius: 9px; }
+  .ssq-card-top em,
+  .ar-home .ssq-service-cards .home-service-card p { display: none; }
+  .ssq-card-top b { font-size: 9px; }
+  .ssq-card-head { margin-top: 7px; gap: 5px; }
+  .ssq-card-icon { flex-basis: 24px; width: 24px; height: 24px; border-radius: 6px; }
+  .ssq-card-icon svg { width: 13px; height: 13px; }
+  .ar-home .ssq-service-cards .home-service-card h3 {
+    font-size: 9px;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Paused / reduced motion: the inspection frame holds still. */
+.ar-home[data-motion-paused="true"] .ssq-service-frames img {
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ssq-service-frames img,
+  .ssq-stage-rail li,
+  .ssq-stage-rail li i { transition: none; }
+}

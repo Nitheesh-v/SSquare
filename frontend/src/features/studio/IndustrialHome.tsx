@@ -5,24 +5,28 @@ import { useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
+  Award,
   Check,
+  Clock,
   Focus,
   Layers3,
   Mail,
   MapPin,
   Phone,
   Plus,
-  ShieldCheck,
-  Truck,
-  Wrench,
 } from "lucide-react";
 import { Reveal, useReducedMotion } from "@/components/shared/MotionPrimitives";
 import { SmartProductImage } from "@/components/shared/SmartProductImage";
-import { HeroShowcase } from "@/features/products/HeroShowcase";
 import { useQuoteModal } from "@/hooks";
 import { COMPANY_INFO } from "@/lib/company-data";
+import { ApertureHero } from "./immersive/ApertureHero";
+import { HomeAmbient } from "./immersive/HomeAmbient";
+import { ServiceStory } from "./immersive/ServiceStory";
 import { STUDIO_MATERIALS } from "./materials";
 import "./home-content.css";
+import "./immersive/ar-home.css";
+import "./immersive/responsive-home.css";
+import "./immersive/service-journey.css";
 
 const MACHINED_COMPONENTS = "/images/ssquare/machined-components.jpg";
 const ALUMINIUM_TOOLING = "/images/ssquare/aluminium-tooling.jpg";
@@ -45,36 +49,24 @@ const CAPABILITIES = [
   "Industrial Assemblies & Special-Purpose Parts",
 ];
 
-const SERVICES = [
-  {
-    title: "Customization",
-    description:
-      "Custom rubber, steel and aluminium products made around your drawings or samples, with material, geometry and finish selected for the application.",
-    icon: Wrench,
-  },
-  {
-    title: "Quality Assurance",
-    description:
-      "Technical requirements are reviewed against your approved drawing or sample. Inspection scope and acceptance criteria are agreed during quotation.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Door Delivery",
-    description:
-      "Delivery is coordinated through DHL and FedEx. Destination coverage, shipping charges and the project schedule are confirmed in your quotation.",
-    icon: Truck,
-  },
-];
-
 const COMPANY_FACTS = [
-  { value: COMPANY_INFO.experienceYears, label: "Years of experience" },
+  {
+    value: COMPANY_INFO.experienceYears,
+    label: "Years of experience",
+    note: "Supplying Coimbatore's industries since the start",
+    icon: Award,
+  },
   {
     value: String(STUDIO_MATERIALS.length).padStart(2, "0"),
     label: "Material disciplines",
+    note: "Rubber, steel and aluminium under one roof",
+    icon: Layers3,
   },
   {
     value: COMPANY_INFO.address.city,
     label: `Manufacturing base · ${COMPANY_INFO.address.country}`,
+    note: "Drawing or sample based, built to order",
+    icon: MapPin,
   },
 ];
 
@@ -85,11 +77,11 @@ export function IndustrialHome() {
 
   return (
     <div
-      className="studio-home"
+      className="studio-home ar-home"
       data-testid="industrial-home"
       data-motion-paused={paused || reduced}
     >
-      <HeroShowcase paused={paused} onPause={() => setPaused((p) => !p)} />
+      <ApertureHero paused={paused} />
       <div className="studio-trust-strip">
         <div className="studio-shell">
           <span>
@@ -108,78 +100,28 @@ export function IndustrialHome() {
         </div>
       </div>
 
-      <section
-        id="who-we-are"
-        className="studio-section home-about"
-        aria-labelledby="about-heading"
-      >
-        <div className="studio-shell home-editorial-grid">
-          <div className="home-editorial-copy">
-            <p className="studio-kicker">About Us</p>
-            <h2 id="about-heading" className="home-section-heading">
-              Who We Are
-            </h2>
-            <p>
-              We are a{" "}
-              <strong>
-                custom manufacturer and supplier specializing in Rubber, Steel,
-                and Aluminium products
-              </strong>
-              , serving industrial, commercial, and OEM clients. Our
-              manufacturing capabilities, combined with technical expertise,
-              enable us to deliver <strong>tailor-made solutions</strong> that
-              meet complex operational requirements.
-            </p>
-            <p>
-              With {COMPANY_INFO.experienceYears} years of engineering
-              experience, our focus is on{" "}
-              <strong>
-                reliability, precision, and long-term partnerships
-              </strong>
-              . Based in Coimbatore, we work with you from the first requirement
-              to the finished component.
-            </p>
-            <Link href="/about" className="studio-text-link home-about-link">
-              More About Us <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
-          </div>
-          <figure className="home-editorial-figure">
-            <div className="home-editorial-photo">
-              <SmartProductImage
-                src={MACHINED_COMPONENTS}
-                fallbackSrc="/images/division-steel.jpg"
-                alt="Machined steel and stainless components from S Square’s published range"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <figcaption>
-              <span>PRECISION IN EVERY COMPONENT</span>
-              <span>STEEL / STAINLESS</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
+      {/* Hero intro (S SQUARE) is followed immediately by the three product cards. */}
       <section
         id="material-divisions"
         className="studio-section studio-materials home-products"
         aria-labelledby="materials-heading"
       >
         <div className="studio-shell">
-          <div className="home-products-intro">
+          <Reveal paused={paused} className="home-products-intro">
             <p className="studio-kicker">Rubber / Steel / Aluminium</p>
             <h2 id="materials-heading">Explore Our Products</h2>
             <p>
               Three material disciplines. Custom components built around your
               requirement.
             </p>
-          </div>
+          </Reveal>
           <div className="studio-material-grid">
             {HOME_PRODUCTS.map((item, i) => (
               <Reveal
                 paused={paused}
                 key={item.slug}
-                delay={i * 65}
+                delay={i * 110}
+                from={i % 2 === 0 ? "left" : "right"}
                 className="studio-material-card"
               >
                 <Link
@@ -221,12 +163,64 @@ export function IndustrialHome() {
       </section>
 
       <section
+        id="who-we-are"
+        className="studio-section home-about"
+        aria-labelledby="about-heading"
+      >
+        <div className="studio-shell home-editorial-grid">
+          <Reveal paused={paused} from="left" className="home-editorial-copy">
+            <p className="studio-kicker">About Us</p>
+            <h2 id="about-heading" className="home-section-heading">
+              Who We Are
+            </h2>
+            <p>
+              We are a{" "}
+              <strong>
+                custom manufacturer and supplier specializing in Rubber, Steel,
+                and Aluminium products
+              </strong>
+              , serving industrial, commercial, and OEM clients. Our
+              manufacturing capabilities, combined with technical expertise,
+              enable us to deliver <strong>tailor-made solutions</strong> that
+              meet complex operational requirements.
+            </p>
+            <p>
+              With {COMPANY_INFO.experienceYears} years of engineering
+              experience, our focus is on{" "}
+              <strong>
+                reliability, precision, and long-term partnerships
+              </strong>
+              . Based in Coimbatore, we work with you from the first requirement
+              to the finished component.
+            </p>
+            <Link href="/about" className="studio-text-link home-about-link">
+              More About Us <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </Reveal>
+          <Reveal paused={paused} delay={120} from="right" className="home-editorial-figure">
+            <div className="home-editorial-photo">
+              <SmartProductImage
+                src={MACHINED_COMPONENTS}
+                fallbackSrc="/images/division-steel.jpg"
+                alt="Machined steel and stainless components from S Square’s published range"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption>
+              <span>PRECISION IN EVERY COMPONENT</span>
+              <span>STEEL / STAINLESS</span>
+            </figcaption>
+          </Reveal>
+        </div>
+      </section>
+
+      <section
         id="what-we-do"
         className="studio-section home-capabilities"
         aria-labelledby="capabilities-heading"
       >
         <div className="studio-shell home-editorial-grid">
-          <div className="home-editorial-copy">
+          <Reveal paused={paused} from="right" className="home-editorial-copy">
             <p className="studio-kicker">From your drawing to your component</p>
             <h2 id="capabilities-heading" className="home-section-heading">
               What We Do
@@ -253,8 +247,8 @@ export function IndustrialHome() {
             <Link href="/about" className="studio-text-link home-about-link">
               More About Us <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
-          </div>
-          <figure className="home-editorial-figure">
+          </Reveal>
+          <Reveal paused={paused} delay={120} from="left" className="home-editorial-figure">
             <div className="home-editorial-photo">
               <SmartProductImage
                 src={ALUMINIUM_TOOLING}
@@ -267,52 +261,55 @@ export function IndustrialHome() {
               <span>BUILT TO DRAWING OR SAMPLE</span>
               <span>ALUMINIUM / TOOLING</span>
             </figcaption>
-          </figure>
+          </Reveal>
         </div>
       </section>
+
+      <ServiceStory paused={paused} reduced={reduced} />
 
       <section
-        id="our-services"
-        className="studio-section home-services"
-        aria-labelledby="services-heading"
+        id="at-a-glance"
+        className="home-facts"
+        aria-labelledby="at-a-glance-heading"
       >
         <div className="studio-shell">
-          <div className="home-services-intro">
-            <div>
-              <p className="studio-kicker light">Services</p>
-              <h2 id="services-heading" className="home-section-heading">
-                Our Services
-              </h2>
-            </div>
-            <p>
-              Practical support at every stage, from your first specification to
-              dispatch.
+          <Reveal paused={paused} className="home-facts-head">
+            <p className="studio-kicker">S Square at a glance</p>
+            <h2 id="at-a-glance-heading" className="home-facts-heading">
+              Twenty years on the same shop floor
+            </h2>
+            <p className="home-facts-lede">
+              A Coimbatore manufacturer of rubber, steel and aluminium
+              components — reviewed against your drawing, built to your sample
+              and dispatched worldwide.
             </p>
-          </div>
-          <ol className="home-service-grid">
-            {SERVICES.map((service, index) => (
-              <li key={service.title} className="home-service-card">
-                <span className="home-service-number" aria-hidden="true">
-                  0{index + 1}.
-                </span>
-                <service.icon size={42} strokeWidth={1.3} aria-hidden="true" />
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </li>
-            ))}
-          </ol>
+          </Reveal>
+          <dl className="home-facts-grid">
+            {COMPANY_FACTS.map((fact, i) => {
+              const Icon = fact.icon;
+              return (
+                <Reveal
+                  paused={paused}
+                  delay={i * 110}
+                  from="left"
+                  key={fact.label}
+                  className="home-fact"
+                >
+                  <dt className="home-fact-label">
+                    <span className="home-fact-name">{fact.label}</span>
+                    <span className="home-fact-note">{fact.note}</span>
+                  </dt>
+                  <dd className="home-fact-value">
+                    <span className="home-fact-icon" aria-hidden="true">
+                      <Icon size={18} />
+                    </span>
+                    {fact.value}
+                  </dd>
+                </Reveal>
+              );
+            })}
+          </dl>
         </div>
-      </section>
-
-      <section className="home-facts" aria-label="S Square at a glance">
-        <dl className="studio-shell home-facts-grid">
-          {COMPANY_FACTS.map((fact) => (
-            <div key={fact.label}>
-              <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       <section
@@ -320,8 +317,8 @@ export function IndustrialHome() {
         className="home-quick-service"
         aria-labelledby="quick-service-heading"
       >
-        <div className="home-quick-photos">
-          <div>
+        <Reveal paused={paused} from="left" className="home-quick-photos">
+          <div className="home-quick-photo">
             <SmartProductImage
               src="/images/division-rubber.jpg"
               fallbackSrc="/images/division-rubber.jpg"
@@ -329,24 +326,49 @@ export function IndustrialHome() {
               alt="Rubber seals, gaskets and molded components"
               className="h-full w-full object-cover"
             />
+            <span className="home-quick-tag">01 / RUBBER</span>
           </div>
-          <div>
+          <div className="home-quick-photo">
             <SmartProductImage
               src={MACHINED_COMPONENTS}
               fallbackSrc="/images/division-steel.jpg"
               alt="Custom-machined metal component range"
               className="h-full w-full object-cover"
             />
+            <span className="home-quick-tag">02 / STEEL</span>
+          </div>
+          <div className="home-quick-photo">
+            <SmartProductImage
+              src={ALUMINIUM_TOOLING}
+              fallbackSrc="/images/division-aluminium.jpg"
+              alt="Aluminium profiles and precision tooling"
+              className="h-full w-full object-cover"
+            />
+            <span className="home-quick-tag">03 / ALUMINIUM</span>
           </div>
           <p>RUBBER / STEEL / ALUMINIUM</p>
-        </div>
-        <div className="home-quick-copy">
+        </Reveal>
+        <Reveal paused={paused} from="right" className="home-quick-copy">
           <p className="studio-kicker">Quick Service on Your Needs</p>
           <h2 id="quick-service-heading">Call {COMPANY_INFO.hours}</h2>
           <p>
             Reach out to our team for expert guidance and reliable support on
             custom rubber, steel, and aluminium manufacturing.
           </p>
+          <ul className="home-quick-promises">
+            <li>
+              <Clock size={14} aria-hidden="true" />
+              <span>Same-day reply on drawings and samples</span>
+            </li>
+            <li>
+              <Layers3 size={14} aria-hidden="true" />
+              <span>One enquiry across all three disciplines</span>
+            </li>
+            <li>
+              <MapPin size={14} aria-hidden="true" />
+              <span>Door delivery to any part of the world</span>
+            </li>
+          </ul>
           <a href={`tel:${COMPANY_INFO.phoneRaw}`} className="home-quick-phone">
             <Phone size={24} aria-hidden="true" />
             {COMPANY_INFO.phone}
@@ -385,8 +407,11 @@ export function IndustrialHome() {
             {COMPANY_INFO.address.locality}, {COMPANY_INFO.address.city},{" "}
             {COMPANY_INFO.address.country}
           </p>
-        </div>
+        </Reveal>
       </section>
+
+      {/* The shared dark footer from (store)/layout.tsx remains the only footer. */}
+      <HomeAmbient paused={paused || reduced} reduced={reduced} />
     </div>
   );
 }

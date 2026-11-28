@@ -53,11 +53,11 @@ test("reference sections appear in order with the chosen company facts and proje
     );
   expect(sections).toEqual([
     "hero",
-    "who-we-are",
     "material-divisions",
+    "who-we-are",
     "what-we-do",
     "our-services",
-    "S Square at a glance",
+    "at-a-glance",
     "quick-service",
   ]);
   await expect(page.locator("#who-we-are")).toContainText(
@@ -74,27 +74,39 @@ test("reference sections appear in order with the chosen company facts and proje
     CAPABILITIES,
   );
   await expect(page.locator(".home-service-card h3")).toHaveText([
-    "Customization",
-    "Quality Assurance",
-    "Door Delivery",
+    "CUSTOMIZATION",
+    "QUALITY ASSURANCE",
+    "FREE DOOR DELIVERY",
   ]);
+  await expect(page.locator(".home-service-card").nth(0)).toContainText(
+    "We provide high-quality custom rubber/aluminum/steel products as per your drawings/samples.",
+  );
   await expect(page.locator(".home-service-card").nth(1)).toContainText(
-    "Inspection scope and acceptance criteria are agreed during quotation",
+    "100% Conformity to technical specifications",
   );
   await expect(page.locator(".home-service-card").nth(2)).toContainText(
-    "shipping charges and the project schedule are confirmed in your quotation",
+    "free door delivery through DHL/FEDEX within 3-4 days to any part of the world",
   );
+  await expect(page.locator("main")).toContainText("100% CONFORMITY");
+  await expect(page.locator("main")).toContainText("DHL / FEDEX · 3–4 DAYS");
   await expect(page.locator(".home-facts dd")).toHaveText(FACTS);
-  await expect(page.locator("main")).not.toContainText(
-    /Free Door Delivery|100%|13\+|4\+|50\+|15\+|Factory industrial/i,
-  );
-  await page.locator(".home-facts").scrollIntoViewIfNeeded();
-  await expect(page.locator(".home-facts dd")).toHaveText(FACTS);
-  expect(
-    await page
-      .locator(".home-facts")
-      .evaluate((node) => node.getAnimations({ subtree: true }).length),
-  ).toBe(0);
+  // On narrow screens the section is taller than the viewport. Visit each
+  // block before checking it has completed its one-shot reveal.
+  // Disable transition timing to test the final styles deterministically even
+  // on headless browsers with a throttled compositor.
+  await page.addStyleTag({ content: ".ar-home [data-reveal-motion] { transition: none !important; }" });
+  const factBlocks = page.locator(".home-facts [data-reveal-from]");
+  for (let i = 0; i < await factBlocks.count(); i++) {
+    const block = factBlocks.nth(i);
+    await block.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+    await page.mouse.wheel(0, 120);
+    await page.waitForTimeout(1200);
+    await expect.poll(() => block.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return Number(style.opacity) >= 0.99 &&
+        (style.transform === "none" || style.transform === "matrix(1, 0, 0, 1, 0, 0)");
+    }), { timeout: 6000 }).toBe(true);
+  }
   await noOverflow(page);
 });
 
@@ -125,7 +137,7 @@ test("the reference's machining and tooling photos load locally with honest illu
   }
   await page.locator("#quick-service").scrollIntoViewIfNeeded();
   await expect(page.getByTestId("component-inspector")).toHaveCount(0);
-  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.locator(".ar-disc")).toHaveCount(1);
   await noOverflow(page);
 });
 
@@ -212,12 +224,12 @@ test("quick service retains genuine contacts and opens the real editable RFQ wit
   await expect(page.locator("footer address")).toContainText(
     "58, Jeganathapuram, Avarampalayam Road",
   );
-  await expect(page.locator("footer")).toContainText(
+  await expect(page.locator("footer.site-footer")).toContainText(
     "Peelamedu, Coimbatore 641004",
   );
   await expect(
     page
-      .locator("footer")
+      .locator("footer.site-footer")
       .getByRole("link", { name: "3D material experience", exact: true }),
   ).toHaveAttribute("href", "/material-experience");
   await noOverflow(page);
@@ -257,7 +269,7 @@ test("unavailable official photos retain labelled local fallbacks and all homepa
       .getByTestId("illustrative-visual-label"),
   ).toHaveCount(2);
   await expect(page.locator(".home-facts dd")).toHaveText(FACTS);
-  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.locator(".ar-disc")).toHaveCount(1);
   await noOverflow(page);
 });
 
@@ -277,7 +289,7 @@ test("without JavaScript every reference section and the native quick-service qu
     "Who We Are",
     "Explore Our Products",
     "What We Do",
-    "Our Services",
+    "OUR SERVICES",
     "Call Monday – Saturday",
   ])
     await expect(
@@ -358,6 +370,20 @@ test("all new content, static facts and contact actions fit the five target layo
         ),
       ).toBe(0);
     }
-    await expect(page.locator("canvas")).toHaveCount(0);
+    // Reduced motion may keep the services 3D stage, but only frozen: it has to
+    // report the still state and must not be the vehicle for any CSS animation.
+    const servicesCanvas = page.locator("#our-services canvas");
+    if ((await servicesCanvas.count()) > 0) {
+      await expect(page.locator("#our-services")).toHaveAttribute(
+        "data-still",
+        "true",
+      );
+    }
+    const strayCanvases = await page.locator("canvas").evaluateAll((nodes) =>
+      nodes
+        .filter((node) => !node.closest("#our-services"))
+        .map((node) => node.parentElement?.className ?? "unknown"),
+    );
+    expect(strayCanvases, "reduced motion keeps only the frozen services stage").toEqual([]);
   }
 });

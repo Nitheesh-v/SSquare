@@ -26,7 +26,7 @@ async function noOverflow(page: Page) {
   expect(layout.viewport).toBe(page.viewportSize()!.width);
 }
 
-test("original slideshow keeps division selection, provenance and contextual RFQs", async ({
+test("aperture hero keeps division selection, gear first impression and contextual RFQs", async ({
   page,
 }) => {
   await page.goto("/");
@@ -37,51 +37,31 @@ test("original slideshow keeps division selection, provenance and contextual RFQ
   const choices = hero.getByRole("group", {
     name: "Explore manufacturing divisions",
   });
+  // The intro is its own station; the three divisions follow it.
   const slides = [
-    [
-      "Multi-Material OEM",
-      "overview",
-      "Your Trusted Partner",
-      "hero-manufacturing",
-    ],
-    [
-      "Rubber & Bonded Seals",
-      "rubber",
-      "Custom Molded Rubber",
-      "division-rubber",
-    ],
-    [
-      "Stainless & Alloy Steel",
-      "steel",
-      "High-Strength Stainless",
-      "division-steel",
-    ],
-    [
-      "Aluminium & Die Molds",
-      "aluminium",
-      "Precision 6061 Aluminium",
-      "division-aluminium",
-    ],
+    ["00", "INTRO", "intro", "industrial-gear-hero", "S SQUARE"],
+    ["01", "RUBBER", "rubber", "division-rubber", "RUBBER"],
+    ["02", "STEEL", "steel", "division-steel", "STEEL"],
+    ["03", "ALUMINIUM", "aluminium", "division-aluminium", "ALUMINIUM"],
   ];
-  for (const [index, [label, id, heading, image]] of slides.entries()) {
+  for (const [number, label, id, image, title] of slides) {
     const button = choices.getByRole("button", {
-      name: `0${index + 1} ${label}`,
+      name: `${number} ${label}`,
       exact: true,
     });
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", "true");
     await expect(hero).toHaveAttribute("data-active-slide", id);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      heading,
+      title,
     );
     await expect(hero.locator('img[aria-hidden="false"]')).toHaveAttribute(
       "src",
       `/images/${image}.jpg`,
     );
   }
-  await expect(hero.locator(".original-slideshow-provenance")).toContainText(
-    "ILLUSTRATIVE",
-  );
+  await expect(hero.locator(".ar-gear-backdrop")).toHaveCount(1);
+  await expect(page.locator(".ar-footer-wordmark")).toHaveCount(0);
   await expect(page.locator(".studio-material-card")).toHaveCount(3);
   await expect(
     page
@@ -102,47 +82,35 @@ test("original slideshow keeps division selection, provenance and contextual RFQ
   await expect(quote).not.toBeVisible();
   await expect(
     page
-      .locator("footer")
+      .locator("footer.site-footer")
       .getByRole("link", { name: "3D material experience" }),
   ).toHaveAttribute("href", "/material-experience");
   await noOverflow(page);
 });
 
-test("slideshow pause also keeps the material photo planes still", async ({
+test("the hero has no pause control and stays put until the reader moves it", async ({
   page,
 }) => {
   await page.goto("/");
   const hero = page.getByTestId("original-slideshow-hero");
-  await hero
-    .getByRole("button", { name: "Pause visual motion", exact: true })
-    .click();
-  await expect(page.getByTestId("industrial-home")).toHaveAttribute(
-    "data-motion-paused",
-    "true",
-  );
-  await expect(hero).toHaveAttribute("data-paused", "true");
+  // The autoplay/pause pill was removed; nothing advances the stations.
+  await expect(
+    hero.getByRole("button", { name: /pause visual motion/i }),
+  ).toHaveCount(0);
   await expect(hero).toHaveAttribute("data-autoplay", "false");
-  await expect(hero.locator("img").first()).toHaveCSS(
-    "transition-duration",
-    "0s",
-  );
-  await hero.getByRole("button", { name: "Next slide", exact: true }).click();
+  await expect(hero).toHaveAttribute("data-active-slide", "intro");
+  await page.waitForTimeout(6500);
+  await expect(hero).toHaveAttribute("data-active-slide", "intro");
+
+  await hero.getByRole("button", { name: "01 RUBBER", exact: true }).click();
   await expect(hero).toHaveAttribute("data-active-slide", "rubber");
-  await page.locator("#material-divisions").scrollIntoViewIfNeeded();
-  const plane = page
-    .locator(".studio-material-card [data-depth-image] > div")
-    .first();
-  await expect(plane).toHaveCSS("transform", "none");
-  await hero
-    .getByRole("button", { name: "Resume visual motion", exact: true })
-    .click();
-  await expect(hero).toHaveAttribute("data-paused", "false");
+  await expect(hero).toHaveAttribute("data-autoplay", "false");
+  await hero.getByRole("button", { name: "Next slide", exact: true }).click();
+  await expect(hero).toHaveAttribute("data-active-slide", "steel");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(hero).toHaveAttribute("data-reduced", "true");
   await expect(hero).toHaveAttribute("data-autoplay", "false");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Custom Molded Rubber",
-  );
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("STEEL");
 });
 
 test("without JavaScript the home exposes products and direct contact links", async ({
@@ -167,7 +135,7 @@ test("without JavaScript the home exposes products and direct contact links", as
   ).toBeAttached();
   await noOverflow(staticPage);
   await staticPage
-    .getByRole("link", { name: "Explore Rubber Products", exact: true })
+    .getByRole("link", { name: "View Rubber Products", exact: true })
     .click();
   await expect(staticPage).toHaveURL(/\/products\/rubber$/);
   await expect(staticPage.getByRole("heading", { level: 1 })).toContainText(
