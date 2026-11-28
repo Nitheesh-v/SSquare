@@ -1,0 +1,186 @@
+/* Homepage content from the company reference. Keep the selected hero and
+   shared inner-page styles independent; fact values never count up. */
+.home-about,
+.home-capabilities {
+  background: #fff;
+}
+.home-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 100px);
+}
+.home-editorial-copy {
+  min-width: 0;
+}
+.studio-home .home-section-heading {
+  margin-top: 16px;
+  font-size: clamp(42px, 4.5vw, 64px);
+}
+.home-section-heading::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin-top: 25px;
+  background: var(--studio-orange);
+}
+.home-editorial-copy > p:not(.studio-kicker) {
+  margin-top: 24px;
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--studio-muted);
+}
+.home-editorial-copy > p + p:not(.studio-kicker) {
+  margin-top: 17px;
+}
+.home-editorial-copy strong {
+  color: var(--studio-ink);
+  font-weight: 600;
+}
+.home-about-link {
+  margin-top: 22px;
+  color: var(--studio-orange);
+}
+.home-editorial-figure {
+  min-width: 0;
+}
+.home-editorial-photo {
+  aspect-ratio: 1.17;
+  overflow: hidden;
+  border: 1px solid var(--studio-line);
+  border-radius: 8px;
+  background: #e8eae7;
+}
+.home-editorial-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 15px;
+  margin-top: 15px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+  color: #56616a;
+}
+.home-products {
+  border-block: 1px solid #e0e4dc;
+}
+.home-products-intro {
+  margin-bottom: 40px;
+  text-align: center;
+}
+.home-products-intro .studio-kicker {
+  justify-content: center;
+}
+.studio-home .home-products-intro h2 {
+  font-size: clamp(42px, 4.5vw, 64px);
+}
+.home-products-intro > p:last-child {
+  margin: 19px auto 0;
+  max-width: 490px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--studio-muted);
+}
+.home-products .studio-material-card {
+  display: flex;
+  flex-direction: column;
+}
+.home-products .studio-material-photo {
+  flex-shrink: 0;
+  aspect-ratio: 1.45;
+}
+.home-products .studio-material-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.home-products .studio-material-content h3 {
+  font-size: clamp(25px, 2.5vw, 36px);
+  line-height: 1.15;
+}
+.home-products .studio-material-content > p {
+  flex: 1;
+  margin-top: 16px;
+  font-size: 13px;
+}
+.home-products .studio-card-link {
+  gap: 12px;
+}
+.home-capabilities .home-editorial-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+.home-capabilities .home-editorial-figure {
+  grid-column: 1;
+  grid-row: 1;
+}
+.home-capability-list {
+  display: grid;
+  gap: 17px;
+  margin-top: 24px;
+}
+.home-capability-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.home-capability-list svg {
+  flex: 0 0 15px;
+  margin-top: 4px;
+  color: var(--studio-orange);
+}
+/* The restyled service/facts/contact surfaces live in service-editorial.css. */
+@media (max-width: 800px) {
+  .home-editorial-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+  }
+  .home-editorial-figure {
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+  .home-editorial-photo {
+    aspect-ratio: 1.35;
+  }
+  .home-capabilities .home-editorial-copy,
+  .home-capabilities .home-editorial-figure {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+@media (max-width: 700px) {
+  .home-section-heading::after {
+    margin-top: 21px;
+  }
+  .home-editorial-copy > p:not(.studio-kicker) {
+    font-size: 13px;
+  }
+  .home-products-intro {
+    text-align: left;
+    margin-bottom: 30px;
+  }
+  .home-products-intro .studio-kicker {
+    justify-content: flex-start;
+  }
+  .home-products-intro > p:last-child {
+    margin-inline: 0;
+    font-size: 12px;
+  }
+  .home-products .studio-material-content h3 {
+    font-size: 34px;
+  }
+}
+@media (max-width: 359px) {
+  .home-products .studio-material-content {
+    padding-inline: 20px;
+  }
+  .home-products .studio-material-content h3 {
+    font-size: 31px;
+  }
+}
