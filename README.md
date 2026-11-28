@@ -4,32 +4,6 @@ An industrial **B2B manufacturing and enquiry website** for S Square Engineering
 
 This is **not an online shop**. There are no customer accounts, cart, checkout, online prices, payments or admin dashboards. Custom requirements are reviewed and quoted by the company.
 
-## Current homepage (3D experience)
-
-The `/` route now renders the supplied standalone 3D homepage, converted into a scoped Next.js client component:
-
-| File | Role |
-| --- | --- |
-| `frontend/src/app/page.tsx` | Root-level home route. It sits **outside** the `(store)` group so the page keeps its own footer and full-screen scroll layout. It renders the **shared `Navbar` from the original site** (plus its skip link and `studio.css`) instead of the 3D page's own header nav, so real links to the inner pages and the RFQ dialog remain. The shared Navbar/Footer still serve every inner page via `(store)/layout.tsx`. |
-| `frontend/src/features/studio/Home3DAnimation.tsx` | Mounts the markup around the React-rendered services section, loads local Fontsource fonts, and starts/stops the main engine with teardown. |
-| `home-3d-markup.ts` | Original page markup as two strings (before / after the services section, no `<script>`), including a `<noscript>` static fallback. |
-| `home-3d.css` | Original CSS, scoped under `.home3d` so the shared site styles are unaffected. |
-| `home-3d-hero.css` | Responsive, centred hero layout and teal/mint palette, scoped to the homepage. |
-| `home-3d-materials.css` | Responsive materials heading/card alignment and warm-neutral, slate, terracotta and forest-green colours. |
-| `home-3d-responsive.css` | Homepage breakpoint refinements for phones, tablets, compact laptops and desktop, including sticky-header-safe precision and spotlight layouts. |
-| `home-3d-engine.ts` | The ported imperative module powers the product carousel and travelling component animations, chapter links, image fallbacks and quote form. The background gear geometry and motion are removed. Its quote form posts to the real `/api/quote` route rather than only showing a fake success message. |
-| `Services3DSection.tsx` | Replaces the old generic "From the first drawing…" process block with a continuous scroll-linked **OUR SERVICES** section: 01 Customization → 02 Quality Assurance → 03 Free Door Delivery. |
-| `home-3d-services-engine.ts` | The services WebGL scene: damped `OrbitControls`, soft shadowed lighting, a billet/seal/machined-profile customization stage, caliper-arch QA scan, and a reference-inspired white-cab, silver-container S Square truck with red graphics driving a scroll-linked route past a dispatch gate. DPR is capped at 2; wheel zoom and touch rotation are disabled so page scrolling is not blocked, horizontal touch drags inspect the scene, and products are raycast-clickable for specs. No gear or bolt shapes are used. |
-| `home-3d-services.css` | Scoped sticky/overlay styles modelled on the supplied reference screenshots: `SERVICES / OUR SERVICES` header, three horizontal service cards (active card white/red), top-right control pill with live scroll percent, cyan/red route track, GPU-friendly `transform`/`opacity` transitions, responsive mobile card scroller, reduced-motion and no-JS fallbacks. |
-
-The 3D page's own `<header class="nav">` (brand, section pill, phone chip, enquiry basket, CTA) was removed from the markup; its side chapter rail remains part of the scroll experience and its "Process" dot is now labelled "Services". Without the basket, "add to enquiry" still records items in the quote form's chip list, just without the fly-to-basket animation.
-
-The intro video and scroll lock have been removed; the page opens directly on the hero. The original `#gl` product canvas is restored, but the background gear videos/images (including the hero cogwheel video), SVG cogs and gear meshes remain removed. The services scene uses billet/seal/machined-profile shapes instead of gears or bolts. The material comparison table ("Match the material to the challenge") and its chapter/footer links have also been removed; the quote section and footer remain. A static fallback is used if WebGL is unavailable.
-
-> **Content sign-off needed:** the services copy is user-supplied and includes "100% Conformity", "Free Door Delivery", "DHL/FEDEX within 3-4 days" and "any part of the world". Earlier README/QA wording deliberately avoided these unverified claims, and the untouched Playwright suite still asserts that `<main>` must not contain `Free Door Delivery` / `100% conformity`. Confirm them with the company before launch, or ask for neutral wording.
-
-The earlier screenshot-based `IndustrialHome.tsx` and the four-slide `HeroShowcase` are **retained as source but no longer mounted**. The sections below describing the four-slide hero, reference homepage content and their QA results describe that previous homepage; the homepage-specific Playwright expectations (`canvas` count, section order/copy) have not been updated for this replacement. Remote Pexels video/imagery and `ssquareengg.com` photos remain external references; failed images fall back to local division photos.
-
 ## Run locally
 
 Use Node.js 22+ and npm.
