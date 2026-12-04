@@ -475,63 +475,69 @@ def page_rubber(c: canvas.Canvas) -> None:
         c,
         "CUSTOM COMPONENTS  /  01",
         "Rubber parts for sealing, movement and protection.",
-        "Representative forms from the supplied S Square profile. Final compound and availability are confirmed for the application.",
+        "The S Square profile shows a variety of rubber forms. Parts can support sealing, cushioning and protection; the final compound and scope are reviewed per project.",
         size=22,
     )
-    layout_top = max(154, heading_bottom + 8)
-    image_box(
-        c,
-        ASSETS / "ssquare-rubber.jpeg",
-        MARGIN,
-        layout_top,
-        206,
-        300,
-        caption="PROFILE IMAGE  /  ILLUSTRATIVE REFERENCE",
-        centering=(0.52, 0.5),
-    )
-    rx = 263
-    gap = 8
-    cw = (CONTENT_W - 206 - 16 - gap) / 2
-    rubber_families = [
-        ("GASKETS + WASHERS", "Flange, enclosure and custom-cut forms."),
-        ("O-RINGS + SEALS", "Static, rotary and application profiles."),
-        ("DIAPHRAGMS", "Flexible components for industrial applications."),
-        ("MOLDED PARTS", "Boots, bellows, grommets and OEM shapes."),
-        ("SHEETS + CORDS", "Industrial sheet and extruded cord formats."),
-        ("BONDED PARTS", "Example configurations; compound and bond interface need review."),
+    gallery_top = max(154, heading_bottom + 9)
+    gallery = [
+        ("ssquare-rubber.jpeg", "GASKETS + SEALS", (0.5, 0.5)),
+        ("ssquare-rubber-profiles.jpeg", "RUBBER PROFILES", (0.5, 0.5)),
+        ("ssquare-rubber-seals.jpeg", "SEALS + ASSEMBLIES", (0.5, 0.5)),
     ]
-    for i, (name, detail) in enumerate(rubber_families):
-        row, col_idx = divmod(i, 2)
-        card(c, rx + col_idx * (cw + gap), layout_top + row * 74, cw, 65, name, detail, index=f"R{i+1:02d}", accent=LIME, copy_size=6.5)
+    gap = 9
+    image_w = (CONTENT_W - 2 * gap) / 3
+    for i, (filename, caption, centering) in enumerate(gallery):
+        image_box(
+            c,
+            ASSETS / filename,
+            MARGIN + i * (image_w + gap),
+            gallery_top,
+            image_w,
+            154,
+            caption=caption,
+            centering=centering,
+        )
 
-    label(c, "APPLICATION FOCUS", rx, 392, COBALT, 5.9)
-    focus_areas = ["Sealing", "Movement", "Protection", "Isolation", "Assembly", "Custom form"]
-    x = rx
-    y = 412
-    for i, focus in enumerate(focus_areas):
-        width = tag(c, focus, x, y, fill=LIME_PALE if i % 2 == 0 else LIGHT, ink=BLACK, size=6.2, pad=6, height=18)
-        x += width + 6
-        if i == 2:
-            x = rx
-            y = 436
-    box(c, rx, 471, W - MARGIN - rx, 96, BLUE_PALE)
-    label(c, "BONDING OPTIONS", rx + 12, 484, COBALT, 5.8)
+    product_groups = [
+        ("GASKETS + SEALS", "Gaskets, washers and seal forms for joints and equipment interfaces."),
+        ("MOLDED COMPONENTS", "Boots, bellows, grommets and custom-formed parts."),
+        ("SHEETS + PROFILES", "Rubber sheet, cord and profile formats for project needs."),
+        ("BONDED PARTS", "Rubber-to-metal enquiries reviewed around the insert and application."),
+    ]
+    card_top = gallery_top + 176
+    card_gap = 10
+    card_w = (CONTENT_W - card_gap) / 2
+    card_h = 74
+    for i, (title_value, detail) in enumerate(product_groups):
+        row, col = divmod(i, 2)
+        card(
+            c,
+            MARGIN + col * (card_w + card_gap),
+            card_top + row * 84,
+            card_w,
+            card_h,
+            title_value,
+            detail,
+            index=f"R{i+1:02d}",
+            accent=LIME,
+            title_size=8.3,
+            copy_size=7.0,
+        )
+
+    callout_top = card_top + 2 * 84 + 14
+    box(c, MARGIN, callout_top, CONTENT_W, 142, BLACK)
+    label(c, "APPLICATION REVIEW", MARGIN + 15, callout_top + 17, LIME, 5.9)
     para(
         c,
-        "For bonded-part enquiries, share the metal insert, rubber compound, surface preparation, interface and operating conditions; confirm capability and availability with the quotation.",
-        rx + 12,
-        503,
-        W - MARGIN - rx - 24,
-        size=7.3,
-        leading=10.0,
-        ink=BLACK,
+        "Share the part's role, operating environment, material preference, finish expectations and what the component needs to do. Compound, form and project scope are agreed with S Square before quotation.",
+        MARGIN + 15,
+        callout_top + 41,
+        CONTENT_W - 30,
+        size=8.1,
+        leading=11.2,
+        ink=WHITE,
     )
-    box(c, MARGIN, 596, CONTENT_W, 119, BLACK)
-    label(c, "SELECTION INPUTS", MARGIN + 15, 612, LIME, 5.9)
-    text(c, "Part function  /  application  /  material  /  finish  /  inspection  /  project scope", MARGIN + 15, 636, 8.3, WHITE, FONT_BOLD)
-    para(c, "Material, form and acceptance requirements are confirmed for the specific application.", MARGIN + 15, 664, CONTENT_W - 30, size=7.2, leading=9.6, ink="#D1D9DF")
     c.showPage()
-
 
 def page_steel(c: canvas.Canvas) -> None:
     page_start(c, "steel", "S Square steel products", "S SQUARE / STEEL", 4)
@@ -539,87 +545,139 @@ def page_steel(c: canvas.Canvas) -> None:
         c,
         "CUSTOM COMPONENTS  /  02",
         "Steel parts for custom assemblies and equipment.",
-        "The profile and component range describe custom steel parts, fabricated structures and OEM sub-assemblies.",
+        "The S Square profile presents custom steel parts, fabricated structures and OEM component work. Images show representative forms from the company profile.",
         size=21.5,
     )
-    image_top = max(151, heading_bottom + 8)
-    image_box(
-        c,
-        ASSETS / "ssquare-steel.png",
-        MARGIN,
-        image_top,
-        CONTENT_W,
-        214,
-        caption="PROFILE IMAGE  /  REPRESENTATIVE COMPONENTS",
-        centering=(0.5, 0.52),
-    )
-    product_groups = [
-        ("01  /  MACHINED PARTS", "Shafts, sleeves, collars, pins and other drawing-defined forms."),
-        ("02  /  FABRICATED STRUCTURES", "Brackets, mounts, frames and supports for the specified assembly."),
-        ("03  /  OEM COMPONENTS", "Custom components made to an approved drawing or sample."),
-        ("04  /  SPECIAL-PURPOSE", "Assemblies and parts defined by the project requirement."),
+    gallery_top = max(154, heading_bottom + 9)
+    gallery = [
+        ("ssquare-steel.png", "TURNED COMPONENTS", (0.5, 0.5)),
+        ("ssquare-steel-machined.jpeg", "MACHINED PARTS", (0.5, 0.5)),
+        ("ssquare-steel-components.png", "ASSEMBLY FORMS", (0.5, 0.5)),
     ]
-    gap = 8
-    cw = (CONTENT_W - gap) / 2
+    gap = 9
+    image_w = (CONTENT_W - 2 * gap) / 3
+    for i, (filename, caption, centering) in enumerate(gallery):
+        image_box(
+            c,
+            ASSETS / filename,
+            MARGIN + i * (image_w + gap),
+            gallery_top,
+            image_w,
+            154,
+            caption=caption,
+            centering=centering,
+        )
+
+    product_groups = [
+        ("MACHINED COMPONENTS", "Shafts, sleeves, collars and other custom part forms."),
+        ("FABRICATED STRUCTURES", "Brackets, frames and supports developed for the assembly."),
+        ("OEM + SPECIAL-PURPOSE", "Custom parts and assemblies shaped by the project brief."),
+        ("MATERIAL + FINISH", "Material and finish are reviewed around the working environment."),
+    ]
+    card_top = gallery_top + 176
+    card_gap = 10
+    card_w = (CONTENT_W - card_gap) / 2
+    card_h = 74
     for i, (title_value, detail) in enumerate(product_groups):
-        row, col_idx = divmod(i, 2)
-        x = MARGIN + col_idx * (cw + gap)
-        y = image_top + 238 + row * 75
-        box(c, x, y, cw, 65, WHITE, LINE)
-        label(c, title_value, x + 12, y + 10, COBALT, 5.7)
-        para(c, detail, x + 12, y + 28, cw - 24, size=7.0, leading=9.4, ink=BLACK)
+        row, col = divmod(i, 2)
+        card(
+            c,
+            MARGIN + col * (card_w + card_gap),
+            card_top + row * 84,
+            card_w,
+            card_h,
+            title_value,
+            detail,
+            index=f"S{i+1:02d}",
+            accent=COBALT,
+            title_size=8.3,
+            copy_size=7.0,
+        )
 
-    label(c, "SPECIFY AT QUOTE", MARGIN, 548, COBALT, 5.8)
-    tags = ["Grade / standard", "Section / form", "Finish / treatment", "Load / corrosion"]
-    x = MARGIN
-    for value in tags:
-        width = tag(c, value, x, 568, fill=LIGHT, ink=BLACK, size=6.5, pad=8, height=20)
-        x += width + 7
-    box(c, MARGIN, 614, CONTENT_W, 89, LIME_PALE)
-    label(c, "QUOTE REVIEW", MARGIN + 13, 628, BLACK, 5.8)
-    para(c, "Grade, load, corrosion exposure, heat, mating parts, finish and inspection needs should be defined against the approved drawing or sample.", MARGIN + 13, 647, CONTENT_W - 26, size=7.8, leading=10.7, ink=BLACK)
+    callout_top = card_top + 2 * 84 + 14
+    box(c, MARGIN, callout_top, CONTENT_W, 142, BLACK)
+    label(c, "PROJECT REVIEW", MARGIN + 15, callout_top + 17, LIME, 5.9)
+    para(
+        c,
+        "Tell us how the component will be used, where it fits in the assembly, and your material, finish and inspection preferences. Manufacturing route and project scope are agreed before quotation.",
+        MARGIN + 15,
+        callout_top + 41,
+        CONTENT_W - 30,
+        size=8.1,
+        leading=11.2,
+        ink=WHITE,
+    )
     c.showPage()
-
 
 def page_aluminium(c: canvas.Canvas) -> None:
     page_start(c, "aluminium", "S Square aluminium products", "S SQUARE / ALUMINIUM", 5)
-    heading(
+    heading_bottom = heading(
         c,
         "CUSTOM COMPONENTS  /  03",
         "Aluminium parts, profiles and tooling.",
-        "The supplied company profile shows aluminium profiles, sheets and machined components, alongside tooling examples.",
-        size=24,
+        "The S Square profile highlights aluminium profiles, sheets and machined components, alongside tooling examples for industrial projects.",
+        size=22,
     )
-    image_box(
-        c,
-        ASSETS / "ssquare-aluminium.png",
-        MARGIN,
-        151,
-        226,
-        284,
-        caption="PROFILE IMAGE  /  REPRESENTATIVE TOOLING",
-        centering=(0.5, 0.52),
-    )
-    right_x = 281
-    items = [
-        ("MACHINED COMPONENTS", "Housings, blocks, brackets and custom parts to drawing."),
-        ("DIE MOLDS + CAVITIES", "Tooling designed to an approved model or sample."),
-        ("PROFILES + SECTIONS", "Channels, guides and custom industrial profiles."),
-        ("SHEETS + PLATES", "Plate forms for fixture bases and machine panels."),
-        ("FIXTURE + OEM PARTS", "Bases, mounts and custom components defined by the project."),
+    gallery_top = max(154, heading_bottom + 9)
+    gallery = [
+        ("ssquare-aluminium-assembly.png", "TOOLING ASSEMBLIES", (0.5, 0.5)),
+        ("ssquare-aluminium-moulds.png", "DIE + MOULD FORMS", (0.5, 0.5)),
+        ("ssquare-aluminium-machined.png", "MACHINED COMPONENTS", (0.5, 0.5)),
     ]
-    for i, (title_value, detail) in enumerate(items):
-        card(c, right_x, 151 + i * 55, W - MARGIN - right_x, 48, title_value, detail, index=f"A{i+1:02d}", accent=COBALT, title_size=7.6, copy_size=6.3)
-    box(c, MARGIN, 466, CONTENT_W, 91, BLACK)
-    label(c, "SPECIFY MATERIAL + FINISH", MARGIN + 14, 480, LIME, 5.8)
-    tag(c, "Alloy grade per drawing", MARGIN + 14, 502, fill=LIME, ink=BLACK, size=6.4, height=19)
-    tag(c, "Stock form", MARGIN + 168, 502, fill="#343A42", ink=WHITE, size=6.4, height=19)
-    tag(c, "Surface finish per brief", MARGIN + 277, 502, fill="#343A42", ink=WHITE, size=6.4, height=19)
-    para(c, "Confirm stock, mounting interfaces, surface finish and inspection scope against the project brief.", MARGIN + 14, 532, CONTENT_W - 28, size=7, leading=9.2, ink="#D7DEE3")
-    label(c, "DRAWING  /  MODEL  /  SAMPLE", MARGIN, 582, COBALT, 5.8)
-    para(c, "To review aluminium work, share the application, mating components, functional surfaces, finish intent and project scope.", MARGIN, 601, CONTENT_W, size=8, leading=11, ink=BLACK)
-    c.showPage()
+    gap = 9
+    image_w = (CONTENT_W - 2 * gap) / 3
+    for i, (filename, caption, centering) in enumerate(gallery):
+        image_box(
+            c,
+            ASSETS / filename,
+            MARGIN + i * (image_w + gap),
+            gallery_top,
+            image_w,
+            154,
+            caption=caption,
+            centering=centering,
+        )
 
+    product_groups = [
+        ("PROFILES + SHEETS", "Aluminium profile and sheet forms for custom project requirements."),
+        ("MACHINED PARTS", "Custom components developed around their role in the equipment or assembly."),
+        ("DIE + TOOLING", "Tooling and mould examples shown in the supplied company profile."),
+        ("OEM + FIXTURE PARTS", "Project-specific components reviewed with the mating assembly and finish in mind."),
+    ]
+    card_top = gallery_top + 176
+    card_gap = 10
+    card_w = (CONTENT_W - card_gap) / 2
+    card_h = 74
+    for i, (title_value, detail) in enumerate(product_groups):
+        row, col = divmod(i, 2)
+        card(
+            c,
+            MARGIN + col * (card_w + card_gap),
+            card_top + row * 84,
+            card_w,
+            card_h,
+            title_value,
+            detail,
+            index=f"A{i+1:02d}",
+            accent=ORANGE,
+            title_size=8.3,
+            copy_size=7.0,
+        )
+
+    callout_top = card_top + 2 * 84 + 14
+    box(c, MARGIN, callout_top, CONTENT_W, 142, BLACK)
+    label(c, "MATERIAL + PROJECT SCOPE", MARGIN + 15, callout_top + 17, LIME, 5.9)
+    para(
+        c,
+        "Share the application, mating components, surface finish preference and what the component needs to do. Alloy, finish, inspection expectations and delivery scope are reviewed with S Square before quotation.",
+        MARGIN + 15,
+        callout_top + 41,
+        CONTENT_W - 30,
+        size=8.1,
+        leading=11.2,
+        ink=WHITE,
+    )
+    c.showPage()
 
 def page_process(c: canvas.Canvas) -> None:
     page_start(c, "process", "How S Square works", "PROJECT APPROACH", 6)
