@@ -4,6 +4,17 @@ An industrial **B2B manufacturing and enquiry website** for S Square Engineering
 
 This is **not an online shop**. There are no customer accounts, cart, checkout, online prices, payments or admin dashboards. Custom requirements are reviewed and quoted by the company.
 
+## PDF catalogue
+
+The 10-page [S Square product & capability guide](docs/SSquare-Product-Catalogue-2026.pdf) covers the company's rubber, steel and aluminium ranges, RFQ checklist, project flow and current contact details. Product images are clearly labelled illustrative; the guide is not a technical datasheet.
+
+Regenerate it after updating the catalogue source or assets:
+
+```sh
+python -m pip install -r scripts/requirements-catalogue.txt
+python scripts/build_ssquare_catalogue.py
+```
+
 ## Run locally
 
 Use Node.js 22+ and npm.
