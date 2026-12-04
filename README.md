@@ -6,7 +6,9 @@ This is **not an online shop**. There are no customer accounts, cart, checkout, 
 
 ## PDF catalogue
 
-The 10-page [S Square product & capability guide](docs/SSquare-Product-Catalogue-2026.pdf) covers the company's rubber, steel and aluminium ranges, RFQ checklist, project flow and current contact details. Product images are clearly labelled illustrative; the guide is not a technical datasheet.
+The 11-page [S Square industrial product catalogue](docs/SSquare-Product-Catalogue-2026.pdf) is a print-first **A4 portrait** publication with its own charcoal, off-white, lime, cobalt and orange visual system and bundled Space Grotesk typography; it does not reproduce the website layout. It covers S Square custom rubber, steel and aluminium components, Bichamp sawing products, Pidilite industrial adhesives and maintenance products, an enquiry checklist, and contact details.
+
+Bichamp and Pidilite brand/product-family references are attributed to the source catalogues supplied for this edition. The Pidilite brochure is from 2020; confirm current products, specifications, TDS/SDS, authorization and availability before selection or quotation. The catalogue is an overview, not a technical datasheet, and its supplied-source images should not be republished until reuse permissions are confirmed. See [`scripts/catalogue_assets/README.md`](scripts/catalogue_assets/README.md).
 
 Regenerate it after updating the catalogue source or assets:
 
@@ -14,6 +16,8 @@ Regenerate it after updating the catalogue source or assets:
 python -m pip install -r scripts/requirements-catalogue.txt
 python scripts/build_ssquare_catalogue.py
 ```
+
+Space Grotesk and DejaVu Sans Mono font files are bundled under `scripts/fonts` with their license notices.
 
 ## Run locally
 
