@@ -6,9 +6,9 @@ This is **not an online shop**. There are no customer accounts, cart, checkout, 
 
 ## PDF catalogue
 
-The 11-page [S Square industrial product catalogue](docs/SSquare-Product-Catalogue-2026.pdf) is a print-first **A4 portrait** publication with its own charcoal, off-white, lime, cobalt and orange visual system and bundled Space Grotesk typography; it does not reproduce the website layout. It covers S Square custom rubber, steel and aluminium components, Bichamp sawing products, Pidilite industrial adhesives and maintenance products, an enquiry checklist, and contact details.
+The 8-page [S Square product catalogue](docs/SSquare-Product-Catalogue-2026.pdf) is a print-first **A4 portrait** publication with a charcoal, off-white, lime, cobalt and orange visual identity and bundled Space Grotesk typography. It focuses only on S Square's rubber, steel and aluminium components, company approach, enquiry brief and contact details. It contains no third-party catalogue brands, blade products or product measurements. This is a product overview, not a technical datasheet; product scope and materials are confirmed for each enquiry.
 
-Bichamp and Pidilite brand/product-family references are attributed to the source catalogues supplied for this edition. The Pidilite brochure is from 2020; confirm current products, specifications, TDS/SDS, authorization and availability before selection or quotation. The catalogue is an overview, not a technical datasheet, and its supplied-source images should not be republished until reuse permissions are confirmed. See [`scripts/catalogue_assets/README.md`](scripts/catalogue_assets/README.md).
+The photographs are from the supplied S Square company profile and are illustrative. Confirm image reuse permission before external publication. See [`scripts/catalogue_assets/README.md`](scripts/catalogue_assets/README.md).
 
 Regenerate it after updating the catalogue source or assets:
 

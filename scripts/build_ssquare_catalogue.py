@@ -38,7 +38,7 @@ OUTPUT_DEFAULT = ROOT / "docs" / "SSquare-Product-Catalogue-2026.pdf"
 W, H = A4
 MARGIN = 36
 CONTENT_W = W - MARGIN * 2
-PAGE_COUNT = 11
+PAGE_COUNT = 8
 
 # A standalone print identity: charcoal, off-white, lime, cobalt and orange.
 # This is not the website's palette or page layout.
@@ -323,62 +323,62 @@ def draw_qr(c: canvas.Canvas, x: float, top: float, size: float) -> None:
 def cover(c: canvas.Canvas) -> None:
     box(c, 0, 0, W, H, BLACK)
     box(c, 0, 0, 8, H, LIME)
-    # A high-contrast collage introduces the three distinct catalogue divisions.
+    # A high-contrast cover built around S Square's three material divisions.
     logo(c, 36, 28, 164, dark=True)
-    text(c, "INDUSTRIAL PRODUCT CATALOGUE  /  2026", W - MARGIN, 37, 6.3, LIME, FONT_MONO, align="right")
-    label(c, "S SQUARE  /  COMPONENTS + INDUSTRIAL SUPPLY", 36, 108, "#B8C3CD", 6.1)
-    para(c, "PARTS.<br/>CUTTING.<br/>BONDING.", 36, 142, 258, size=40, leading=45, ink=WHITE, font=FONT_BOLD, markup=True)
-    box(c, 36, 293, 48, 4, LIME)
+    text(c, "CUSTOM COMPONENTS  /  2026", W - MARGIN, 37, 6.3, LIME, FONT_MONO, align="right")
+    label(c, "S SQUARE  /  RUBBER + STEEL + ALUMINIUM", 36, 108, "#B8C3CD", 6.1)
+    para(c, "RUBBER.<br/>STEEL.<br/>ALUMINIUM.", 36, 142, 258, size=37, leading=42, ink=WHITE, font=FONT_BOLD, markup=True)
+    box(c, 36, 276, 48, 4, LIME)
     para(
         c,
-        "A print-first guide to custom components, sawing products and industrial adhesives.",
+        "Custom-made industrial components, shaped around your application.",
         36,
-        313,
+        296,
         253,
         size=9,
         leading=13.2,
         ink="#D8E0E5",
     )
-    label(c, "S SQUARE ENGINEERING SERVICES  /  COIMBATORE, INDIA", 36, 371, COBALT, 5.9)
+    label(c, "S SQUARE ENGINEERING SERVICES  /  COIMBATORE, INDIA", 36, 354, COBALT, 5.9)
 
     image_box(
         c,
-        ASSETS / "bichamp-bandsaw-cut.png",
+        ASSETS / "ssquare-turning.jpeg",
         316,
         96,
         243,
         236,
-        caption="BICHAMP  /  SAWING RANGE",
-        centering=(0.53, 0.5),
+        caption="S SQUARE  /  MANUFACTURING PROFILE",
+        centering=(0.52, 0.5),
         stroke="#4A5058",
     )
     image_box(
         c,
-        ASSETS / "pidilite-products.jpeg",
+        ASSETS / "ssquare-steel.png",
         316,
         344,
         118,
         137,
-        caption="PIDILITE  /  INDUSTRIAL",
-        centering=(0.5, 0.55),
+        caption="STEEL  /  COMPONENTS",
+        centering=(0.5, 0.5),
         stroke="#4A5058",
     )
     image_box(
         c,
-        ASSETS / "ssquare-rubber.jpeg",
+        ASSETS / "ssquare-aluminium.png",
         441,
         344,
         118,
         137,
-        caption="S SQUARE  /  COMPONENTS",
+        caption="ALUMINIUM  /  TOOLING",
         centering=(0.5, 0.5),
         stroke="#4A5058",
     )
 
     category_cards = [
-        ("01", "CUSTOM COMPONENTS", "Rubber · steel · aluminium", LIME),
-        ("02", "SAWING PRODUCTS", "Bichamp · band & circular", COBALT),
-        ("03", "BONDING & SEALING", "Pidilite · industrial range", ORANGE),
+        ("01", "RUBBER COMPONENTS", "Seals · molded forms · custom parts", LIME),
+        ("02", "STEEL COMPONENTS", "Machined · fabricated · assemblies", COBALT),
+        ("03", "ALUMINIUM PARTS", "Profiles · sheets · tooling", ORANGE),
     ]
     gap = 8
     cw = (CONTENT_W - 2 * gap) / 3
@@ -388,11 +388,10 @@ def cover(c: canvas.Canvas) -> None:
         label(c, num, x + 11, 548, accent, 6)
         text(c, title_value, x + 11, 567, 7.4, WHITE, FONT_BOLD)
         para(c, detail, x + 11, 585, cw - 22, size=6.7, leading=8.8, ink="#BFC8CE")
-    text(c, "CUSTOM-MADE PARTS  /  BRAND RANGES ATTRIBUTED TO SOURCE CATALOGUES", 36, 655, 5.8, "#AAB3BB", FONT_MONO)
+    text(c, "CUSTOM MANUFACTURE AND SUPPLY  /  COIMBATORE, INDIA", 36, 655, 5.8, "#AAB3BB", FONT_MONO)
     text(c, "SSQUAREENGG.COM", W - MARGIN, 655, 5.8, "#AAB3BB", FONT_MONO, align="right")
     c.linkURL(WEBSITE, (W - 145, H - 651 - 12, W - MARGIN, H - 651), relative=0, thickness=0)
     c.showPage()
-
 
 def page_company(c: canvas.Canvas) -> None:
     page_start(c, "company", "S Square Engineering Services", "COMPANY PROFILE", 2)
@@ -417,7 +416,7 @@ def page_company(c: canvas.Canvas) -> None:
     )
     para(
         c,
-        "The goal is a long-term manufacturing relationship—not a one-size-fits-all catalogue promise. Part definition, material, quantity, inspection needs and delivery scope are confirmed for each enquiry.",
+        "The goal is a long-term manufacturing relationship—not a generic catalogue promise. Part definition, material, inspection needs and delivery scope are confirmed for each enquiry.",
         MARGIN,
         first_copy_bottom + 16,
         290,
@@ -447,20 +446,22 @@ def page_company(c: canvas.Canvas) -> None:
         x = MARGIN + i * (cw + gap)
         box(c, x, 400, cw, 105, WHITE, LINE)
         box(c, x, 400, cw, 5, accent)
-        label(c, num + "  /  MATERIAL", x + 12, 417, accent, 5.9)
+        label(c, num + "  /  DIVISION", x + 12, 417, accent, 5.9)
         text(c, title_value, x + 12, 437, 12, BLACK, FONT_BOLD)
         para(c, detail, x + 12, 462, cw - 24, size=7.2, leading=9.4, ink=GRAY)
 
     box(c, MARGIN, 530, CONTENT_W, 205, BLACK, BLACK)
     label(c, "CATALOGUE MAP", MARGIN + 17, 548, LIME, 6)
     index = [
-        ("P03–P05", "S Square custom components"),
-        ("P06–P07", "Bichamp sawing products"),
-        ("P08–P09", "Pidilite industrial bonding & maintenance"),
-        ("P10–P11", "Selection brief & contacts"),
+        ("P03", "Rubber components"),
+        ("P04", "Steel parts and structures"),
+        ("P05", "Aluminium parts and profiles"),
+        ("P06", "How we work"),
+        ("P07", "Enquiry brief"),
+        ("P08", "Contact S Square"),
     ]
     for i, (page_ref, description) in enumerate(index):
-        y = 574 + i * 34
+        y = 570 + i * 25
         label(c, page_ref, MARGIN + 17, y, LIME if i == 0 else "#97A4AE", 5.8)
         text(c, description, MARGIN + 105, y - 2, 8.2, WHITE, FONT_BOLD)
         if i < len(index) - 1:
@@ -474,7 +475,7 @@ def page_rubber(c: canvas.Canvas) -> None:
         c,
         "CUSTOM COMPONENTS  /  01",
         "Rubber parts for sealing, movement and protection.",
-        "Representative forms from the supplied S Square profile. Final compound, geometry and availability are confirmed for the application.",
+        "Representative forms from the supplied S Square profile. Final compound and availability are confirmed for the application.",
         size=22,
     )
     layout_top = max(154, heading_bottom + 8)
@@ -494,7 +495,7 @@ def page_rubber(c: canvas.Canvas) -> None:
     rubber_families = [
         ("GASKETS + WASHERS", "Flange, enclosure and custom-cut forms."),
         ("O-RINGS + SEALS", "Static, rotary and application profiles."),
-        ("DIAPHRAGMS", "Flex elements for pumps, valves and actuators."),
+        ("DIAPHRAGMS", "Flexible components for industrial applications."),
         ("MOLDED PARTS", "Boots, bellows, grommets and OEM shapes."),
         ("SHEETS + CORDS", "Industrial sheet and extruded cord formats."),
         ("BONDED PARTS", "Example configurations; compound and bond interface need review."),
@@ -503,14 +504,14 @@ def page_rubber(c: canvas.Canvas) -> None:
         row, col_idx = divmod(i, 2)
         card(c, rx + col_idx * (cw + gap), layout_top + row * 74, cw, 65, name, detail, index=f"R{i+1:02d}", accent=LIME, copy_size=6.5)
 
-    label(c, "COMPOUND EXAMPLES  /  CONFIRM GRADE + AVAILABILITY", rx, 392, COBALT, 5.5)
-    compounds = ["Viton (FKM)", "Silicone", "NBR / Nitrile", "HNBR", "EPDM", "Neoprene", "Natural Rubber"]
+    label(c, "APPLICATION FOCUS", rx, 392, COBALT, 5.9)
+    focus_areas = ["Sealing", "Movement", "Protection", "Isolation", "Assembly", "Custom form"]
     x = rx
     y = 412
-    for i, material in enumerate(compounds):
-        width = tag(c, material, x, y, fill=LIME_PALE if i % 2 == 0 else LIGHT, ink=BLACK, size=6.2, pad=6, height=18)
+    for i, focus in enumerate(focus_areas):
+        width = tag(c, focus, x, y, fill=LIME_PALE if i % 2 == 0 else LIGHT, ink=BLACK, size=6.2, pad=6, height=18)
         x += width + 6
-        if i == 3:
+        if i == 2:
             x = rx
             y = 436
     box(c, rx, 471, W - MARGIN - rx, 96, BLUE_PALE)
@@ -527,8 +528,8 @@ def page_rubber(c: canvas.Canvas) -> None:
     )
     box(c, MARGIN, 596, CONTENT_W, 119, BLACK)
     label(c, "SELECTION INPUTS", MARGIN + 15, 612, LIME, 5.9)
-    text(c, "Media  /  temperature  /  movement  /  pressure  /  hardness  /  dimensions  /  quantity", MARGIN + 15, 636, 8.3, WHITE, FONT_BOLD)
-    para(c, "Material use cues are not operating ratings. Confirm compound suitability and acceptance criteria for the job.", MARGIN + 15, 664, CONTENT_W - 30, size=7.2, leading=9.6, ink="#D1D9DF")
+    text(c, "Part function  /  application  /  material  /  finish  /  inspection  /  project scope", MARGIN + 15, 636, 8.3, WHITE, FONT_BOLD)
+    para(c, "Material, form and acceptance requirements are confirmed for the specific application.", MARGIN + 15, 664, CONTENT_W - 30, size=7.2, leading=9.6, ink="#D1D9DF")
     c.showPage()
 
 
@@ -604,7 +605,7 @@ def page_aluminium(c: canvas.Canvas) -> None:
         ("MACHINED COMPONENTS", "Housings, blocks, brackets and custom parts to drawing."),
         ("DIE MOLDS + CAVITIES", "Tooling designed to an approved model or sample."),
         ("PROFILES + SECTIONS", "Channels, guides and custom industrial profiles."),
-        ("SHEETS + PLATES", "Cut plates, fixture bases and machine panels."),
+        ("SHEETS + PLATES", "Plate forms for fixture bases and machine panels."),
         ("FIXTURE + OEM PARTS", "Bases, mounts and custom components defined by the project."),
     ]
     for i, (title_value, detail) in enumerate(items):
@@ -614,262 +615,79 @@ def page_aluminium(c: canvas.Canvas) -> None:
     tag(c, "Alloy grade per drawing", MARGIN + 14, 502, fill=LIME, ink=BLACK, size=6.4, height=19)
     tag(c, "Stock form", MARGIN + 168, 502, fill="#343A42", ink=WHITE, size=6.4, height=19)
     tag(c, "Surface finish per brief", MARGIN + 277, 502, fill="#343A42", ink=WHITE, size=6.4, height=19)
-    para(c, "Confirm stock, geometry, mounting interfaces, surface treatment and inspection scope against the project drawing.", MARGIN + 14, 532, CONTENT_W - 28, size=7, leading=9.2, ink="#D7DEE3")
+    para(c, "Confirm stock, mounting interfaces, surface finish and inspection scope against the project brief.", MARGIN + 14, 532, CONTENT_W - 28, size=7, leading=9.2, ink="#D7DEE3")
     label(c, "DRAWING  /  MODEL  /  SAMPLE", MARGIN, 582, COBALT, 5.8)
-    para(c, "To review aluminium work, include the part envelope, mating dimensions, functional surfaces, finish intent and required quantity.", MARGIN, 601, CONTENT_W, size=8, leading=11, ink=BLACK)
+    para(c, "To review aluminium work, share the application, mating components, functional surfaces, finish intent and project scope.", MARGIN, 601, CONTENT_W, size=8, leading=11, ink=BLACK)
     c.showPage()
 
 
-def page_bichamp_band(c: canvas.Canvas) -> None:
-    page_start(c, "bichamp-band", "Bichamp band saw blades", "BRAND RANGE / BICHAMP", 6)
+def page_process(c: canvas.Canvas) -> None:
+    page_start(c, "process", "How S Square works", "PROJECT APPROACH", 6)
     heading_bottom = heading(
         c,
-        "BICHAMP  /  BAND SAW BLADES",
-        "Blade families for different cut conditions.",
-        "Family names and application labels below are summarized from the Bichamp catalogues supplied for this edition. Check current selection charts before specification.",
+        "FROM BRIEF TO COMPONENT",
+        "A clear process. A part made for its purpose.",
+        "S Square brings custom manufacturing and technical review together to shape components around each project requirement.",
         size=22,
-        accent=ORANGE,
     )
-    layout_top = max(149, heading_bottom + 8)
-    image_box(
-        c,
-        ASSETS / "bichamp-bandsaw-cut.png",
-        MARGIN,
-        layout_top,
-        208,
-        246,
-        caption="BICHAMP SOURCE IMAGE  /  CUTTING VISUAL",
-        centering=(0.53, 0.49),
-    )
-    x = 264
-    gap = 8
-    cw = (W - MARGIN - x - gap) / 2
-    series = [
-        ("LEAPCUT", "M42 general-purpose family."),
-        ("FICUT", "M42 general purpose · variable / constant pitch."),
-        ("AA", "Powder-metallurgy general-purpose family."),
-        ("TANCUT", "High-performance PM HSS family."),
-        ("DTCUT", "Extreme cutting-rate family."),
-        ("PROCUT", "Optimized for structural profiles."),
-        ("REINCUT", "Optimized for bundle cutting."),
-        ("WOODCUT", "Wood-cutting performance family."),
+    steps = [
+        ("01", "SHARE THE BRIEF", "Start with a drawing, model, sample or a note about the component's role.", LIME),
+        ("02", "REVIEW THE APPLICATION", "Discuss the material, operating context and what the part needs to do.", COBALT),
+        ("03", "PLAN THE APPROACH", "Clarify the suitable manufacturing route and the project scope.", ORANGE),
+        ("04", "AGREE AND PROCEED", "Confirm the quotation, inspection expectations and delivery plan before work begins.", LIME),
     ]
-    for i, (name, desc) in enumerate(series):
-        row, col_idx = divmod(i, 2)
-        card(c, x + col_idx * (cw + gap), layout_top + row * 59, cw, 51, name, desc, index=f"B{i+1:02d}", accent=ORANGE, title_size=8, copy_size=6.1, fill=WHITE)
-
-    box(c, MARGIN, 424, CONTENT_W, 126, BLACK)
-    label(c, "CARBIDE-TIPPED BAND SAW RANGE", MARGIN + 14, 439, LIME, 5.8)
-    carbide = [
-        ("CB-MP", "Triple-chip set"),
-        ("CR PRO", "Multi-chip set"),
-        ("TCS-MP", "Triple-chip non-set"),
-        ("TCB-PRO AL", "Multi-chip non-set"),
-    ]
-    gap = 8
-    cw = (CONTENT_W - 28 - 3 * gap) / 4
-    for i, (name, desc) in enumerate(carbide):
-        bx = MARGIN + 14 + i * (cw + gap)
-        box(c, bx, 463, cw, 53, BLACK_2, "#424B54")
-        text(c, name, bx + 9, 471, 7.5, WHITE, FONT_BOLD)
-        para(c, desc, bx + 9, 489, cw - 18, size=6.2, leading=8.2, ink="#C5CFD6")
-    para(c, "Selection depends on the machine, blade dimensions, workpiece material and section / bundle geometry.", MARGIN + 14, 527, CONTENT_W - 28, size=6.6, leading=8.5, ink="#C2CBD1")
-
-    label(c, "SOURCE NOTE", MARGIN, 574, ORANGE, 5.6)
-    para(c, "Series descriptors are attributed to the Bichamp 2024 catalogue / leaflet supplied by the user. Tooth pitch, blade size and cutting limits are not specified by this summary.", MARGIN, 591, CONTENT_W, size=7.2, leading=9.5, ink=GRAY)
-    c.showPage()
-
-
-def page_bichamp_circular(c: canvas.Canvas) -> None:
-    page_start(c, "bichamp-circular", "Bichamp circular saw products", "BRAND RANGE / BICHAMP", 7)
-    heading(
-        c,
-        "BICHAMP  /  CIRCULAR SAW",
-        "Circular blades and machine references.",
-        "Two circular-saw product areas appear in the supplied Bichamp literature: thin-kerf cermet blades and BCT machine models.",
-        size=22,
-        accent=ORANGE,
-    )
-
-    box(c, MARGIN, 151, 206, 226, WHITE, LINE)
-    image_box(
-        c,
-        ASSETS / "bichamp-circular-blade.jpeg",
-        MARGIN + 12,
-        163,
-        182,
-        170,
-        caption=None,
-        centering=(0.5, 0.5),
-        background=WHITE,
-    )
-    label(c, "BICHAMP  /  BLADE VISUAL", MARGIN + 12, 341, ORANGE, 5.5)
-    text(c, "HI Series", MARGIN + 12, 353, 8.3, BLACK, FONT_BOLD)
-    text(c, "Thin-kerf cermet blade", MARGIN + 12, 366, 6.5, GRAY, FONT_REG)
-
-    right_x = 270
-    label(c, "CIRCULAR SAW MACHINES", right_x, 153, ORANGE, 5.9)
-    models = ["BCT-70 CSA", "BCT-80 CSA", "BCT-100 CSA", "BCT 200 MICRO", "BCT 4028 STD"]
-    gap = 8
-    cw = (W - MARGIN - right_x - gap) / 2
-    for i, model in enumerate(models):
-        row, col_idx = divmod(i, 2)
-        x = right_x + col_idx * (cw + gap)
-        y = 177 + row * 55
-        box(c, x, y, cw, 43, LIME_PALE if i == 0 else WHITE, LINE)
-        label(c, f"MACHINE  /  0{i+1}", x + 10, y + 8, ORANGE, 5.2)
-        text(c, model, x + 10, y + 23, 8.4, BLACK, FONT_BOLD)
-
-    box(c, right_x, 364, W - MARGIN - right_x, 83, BLACK)
-    label(c, "BLADE FAMILY", right_x + 13, 378, LIME, 5.6)
-    text(c, "HI Series  /  Thin-kerf cermet", right_x + 13, 398, 9, WHITE, FONT_BOLD)
-    para(c, "Application and product-assortment details are listed in the manufacturer's brochure; select to the machine and workpiece.", right_x + 13, 417, W - MARGIN - right_x - 26, size=6.8, leading=9, ink="#D1D9DF")
-
-    box(c, MARGIN, 474, CONTENT_W, 100, ORANGE)
-    label(c, "SPECIFY WITH", MARGIN + 15, 489, BLACK, 5.7)
-    text(c, "Machine model  /  workpiece material  /  cut profile  /  blade dimensions  /  required finish", MARGIN + 15, 511, 8.1, BLACK, FONT_BOLD)
-    para(c, "Model names are transcribed from the Bichamp 2024 leaflet supplied for this catalogue. Confirm current configuration and technical data at enquiry.", MARGIN + 15, 537, CONTENT_W - 30, size=7.0, leading=9.2, ink=BLACK)
-    c.showPage()
-
-
-def page_pidilite_adhesives(c: canvas.Canvas) -> None:
-    page_start(c, "pidilite-adhesives", "Pidilite industrial adhesives", "BRAND RANGE / PIDILITE", 8)
-    heading_bottom = heading(
-        c,
-        "PIDILITE INDUSTRIAL  /  ADHESIVES",
-        "Bonding and sealing, by process family.",
-        "A quick category index to the Pidilite Industrial Products brochure supplied for this edition. Select by substrate, process and service conditions.",
-        size=22,
-        accent=COBALT,
-    )
-    image_top = max(147, heading_bottom + 8)
-    image_box(
-        c,
-        ASSETS / "pidilite-products.jpeg",
-        MARGIN,
-        image_top,
-        CONTENT_W,
-        150,
-        caption="PIDILITE PRODUCT RANGE  /  SOURCE BROCHURE IMAGE",
-        centering=(0.5, 0.53),
-    )
-
-    families = [
-        ("ANAEROBIC FIXING", "Threadlockers and retainers. Examples in the source: ANR 262, 138, 270, 124 and 243."),
-        ("FLANGE + THREAD SEALING", "FIP flange gaskets and pipe / thread / hydraulic sealing families; ANR 574, 181, 191 and 510 appear in the brochure."),
-        ("STRUCTURAL BONDING", "Cyanoacrylate, epoxy, polyurethane and rubber-based adhesive categories."),
-        ("PROCESS ADHESIVES", "Pre-applied locking / sealing, silicone sealants, hot-melt and water-based systems."),
-    ]
-    gap = 9
+    gap = 10
     cw = (CONTENT_W - gap) / 2
-    for i, (title_value, detail) in enumerate(families):
-        row, col_idx = divmod(i, 2)
-        x = MARGIN + col_idx * (cw + gap)
-        y = image_top + 174 + row * 98
-        card(c, x, y, cw, 85, title_value, detail, index=f"P{i+1:02d}", accent=COBALT, fill=WHITE, title_size=8.1, copy_size=6.7)
+    card_top = max(154, heading_bottom + 12)
+    card_h = 132
+    row_gap = 14
+    for i, (num, title_value, detail, accent) in enumerate(steps):
+        row, col = divmod(i, 2)
+        x = MARGIN + col * (cw + gap)
+        y = card_top + row * (card_h + row_gap)
+        card(c, x, y, cw, card_h, title_value, detail, index=num, accent=accent, title_size=9.0, copy_size=7.4)
 
-    box(c, MARGIN, 531, CONTENT_W, 102, BLUE_PALE)
-    label(c, "PRODUCT EXAMPLE", MARGIN + 14, 545, COBALT, 5.7)
-    text(c, "Fevikwik 415  /  Cyanoacrylate adhesive", MARGIN + 14, 562, 9, BLACK, FONT_BOLD)
-    para(c, "Shown as a name from the supplied industrial range. Choose the current grade, pack size, application method and safety documentation with the latest manufacturer data.", MARGIN + 14, 584, CONTENT_W - 116, size=7.2, leading=9.6, ink=BLACK)
-    image_box(
-        c,
-        ASSETS / "pidilite-cyanoacrylate.png",
-        W - MARGIN - 94,
-        540,
-        78,
-        82,
-        caption=None,
-        background=BLUE_PALE,
-        centering=(0.5, 0.5),
-    )
-    label(c, "SOURCE: PIDILITE INDUSTRIAL PRODUCT RANGE  /  2020 BROCHURE PROVIDED", MARGIN, 659, COBALT, 5.5)
-    para(c, "Product labels are summarized, not technical recommendations. Current formulations, pack sizes, TDS / SDS and availability should be confirmed before quotation.", MARGIN, 677, CONTENT_W, size=7.1, leading=9.4, ink=GRAY)
-    c.showPage()
-
-
-def page_pidilite_maintenance(c: canvas.Canvas) -> None:
-    page_start(c, "pidilite-maintenance", "Pidilite industrial maintenance", "BRAND RANGE / PIDILITE", 9)
-    heading(
-        c,
-        "PIDILITE INDUSTRIAL  /  MAINTENANCE",
-        "Cleaning, protection and gap-filling products.",
-        "The supplied brochure includes industrial aerosols and a polyurethane foam product family for maintenance and sealing applications.",
-        size=21.5,
-        accent=COBALT,
-    )
-
-    box(c, MARGIN, 150, 210, 274, WHITE, LINE)
-    image_box(
-        c,
-        ASSETS / "pidilite-pcb.jpeg",
-        MARGIN + 12,
-        163,
-        186,
-        192,
-        caption=None,
-        background=WHITE,
-        centering=(0.5, 0.5),
-    )
-    label(c, "PIDILITE  /  BROCHURE APPLICATION VISUAL", MARGIN + 12, 365, COBALT, 5.0)
-    para(c, "Application image from the supplied industrial brochure; it does not certify a particular product or use.", MARGIN + 12, 382, 186, size=6.7, leading=9, ink=GRAY)
-
-    x = 270
-    groups = [
-        ("ZORRIK QUICK DRY ELECTRONIC CLEANER", "Electrical / electronic component cleaning range."),
-        ("ZORRIK ONLINE SAFE CLEANER", "Maintenance cleaner for selected contact surfaces."),
-        ("ZORRIK CONTACT CLEANER", "Contact-cleaning product family."),
-        ("PCB KOTE", "Conformal coating category for circuit-board protection."),
-        ("USPRO FOAM", "One-component PU foam family for fill / seal applications."),
-    ]
-    for i, (title_value, detail) in enumerate(groups):
-        y = 150 + i * 56
-        box(c, x, y, W - MARGIN - x, 47, WHITE, LINE)
-        label(c, f"P{i+1:02d}", x + 10, y + 8, COBALT, 5.5)
-        text(c, title_value, x + 37, y + 7, 7.1, BLACK, FONT_BOLD)
-        para(c, detail, x + 37, y + 23, W - MARGIN - x - 49, size=6.4, leading=8.4, ink=GRAY)
-
-    box(c, MARGIN, 457, CONTENT_W, 106, BLACK)
-    label(c, "CURRENT DATA CHECK", MARGIN + 14, 472, LIME, 5.7)
+    callout_top = card_top + 2 * (card_h + row_gap) + 8
+    box(c, MARGIN, callout_top, CONTENT_W, 137, BLACK)
+    label(c, "CUSTOM DOESN'T MEAN GUESSWORK", MARGIN + 15, callout_top + 17, LIME, 5.8)
     para(
         c,
-        "Product references above come from the Pidilite Industrial Products 2020 brochure supplied by the user. Confirm current formulations, approved use, safety data, pack sizes and availability before ordering.",
-        MARGIN + 14,
-        493,
-        CONTENT_W - 28,
-        size=7.6,
-        leading=10.4,
+        "Each requirement is reviewed before quotation. Material, manufacturing route, inspection expectations and delivery scope are discussed against the project brief—not assumed from a generic catalogue entry.",
+        MARGIN + 15,
+        callout_top + 41,
+        CONTENT_W - 30,
+        size=8.2,
+        leading=11.5,
         ink=WHITE,
     )
-    text(c, "BRAND AND PRODUCT NAMES REMAIN WITH THEIR RESPECTIVE MANUFACTURER.", MARGIN, 588, 5.7, GRAY, FONT_MONO)
     c.showPage()
 
 
 def page_enquiry(c: canvas.Canvas) -> None:
-    page_start(c, "enquiry", "Product enquiry checklist", "SPECIFICATION BRIEF", 10)
+    page_start(c, "enquiry", "Custom component enquiry", "PROJECT BRIEF", 7)
     heading(
         c,
         "BEFORE YOU SEND AN ENQUIRY",
-        "One clear brief. The right product family.",
-        "Use the matching checklist so S Square can route the enquiry to the correct custom component or manufacturer product range.",
+        "A clear brief helps us find the right route.",
+        "Use this checklist to organize a custom component enquiry. Project scope is agreed with S Square before quotation.",
         size=22,
     )
 
     routes = [
         (
-            "S SQUARE  /  CUSTOM PARTS",
+            "RUBBER COMPONENTS",
             LIME,
-            ["Drawing / 3D model / sample", "Rubber compound or metal grade", "Dimensions, fits, finish, quantity", "Media, load and operating conditions", "Inspection or records requested"],
+            ["Drawing / model / sample", "Gasket, seal, molded or other form", "Application and mating context", "Material preference or grade", "Finish and project scope"],
         ),
         (
-            "BICHAMP  /  SAWING",
+            "STEEL PARTS",
             COBALT,
-            ["Machine make / model", "Workpiece material and profile", "Blade family and dimensions", "Solid, profile or bundle cut", "Tooth pitch / process notes"],
+            ["Drawing / model / sample", "Component's role in the assembly", "Material grade or standard", "Machining or fabrication needs", "Finish and inspection expectations"],
         ),
         (
-            "PIDILITE  /  BONDING",
+            "ALUMINIUM PARTS",
             ORANGE,
-            ["Substrates and joint / seal type", "Application process / equipment", "Service environment and cure needs", "Pack size and expected usage", "Current TDS / SDS requirements"],
+            ["Profile, sheet, machined or tooling part", "Drawing / model / sample", "Application and mating components", "Alloy and finish preference", "Project scope and delivery plan"],
         ),
     ]
     gap = 8
@@ -885,13 +703,13 @@ def page_enquiry(c: canvas.Canvas) -> None:
             y += 15
         rule(c, x + 12, 433, x + cw - 12, 433, LINE, 0.65)
         label(c, "ALSO INCLUDE", x + 12, 448, accent, 5.4)
-        para(c, "Company / contact  ·  required date  ·  ship-to location", x + 12, 466, cw - 24, size=6.8, leading=9.1, ink=GRAY)
+        para(c, "Company / contact  ·  requested timeline  ·  delivery location", x + 12, 466, cw - 24, size=6.8, leading=9.1, ink=GRAY)
 
     box(c, MARGIN, 520, CONTENT_W, 131, BLACK)
     label(c, "QUOTATION BASIS", MARGIN + 15, 536, LIME, 5.8)
     para(
         c,
-        "Scope, availability, model / grade, current technical data, inspection requirements, delivery and commercial terms are confirmed at quotation. Brand-product references in this guide do not by themselves state S Square's authorization, stock or current supply status.",
+        "Material, manufacturing route, availability, inspection expectations, delivery and commercial terms are confirmed for each project. Product examples in this catalogue are representative; final scope is agreed at quotation.",
         MARGIN + 15,
         557,
         CONTENT_W - 30,
@@ -899,16 +717,16 @@ def page_enquiry(c: canvas.Canvas) -> None:
         leading=11.2,
         ink=WHITE,
     )
-    text(c, "BRAND-RANGE CONTENT ATTRIBUTED TO THE SOURCE CATALOGUES PROVIDED FOR THIS EDITION.", MARGIN, 681, 5.6, GRAY, FONT_MONO)
+    text(c, "S SQUARE CUSTOM COMPONENTS  /  RUBBER · STEEL · ALUMINIUM", MARGIN, 681, 5.6, GRAY, FONT_MONO)
     c.showPage()
 
 
 def page_contact(c: canvas.Canvas) -> None:
-    page_start(c, "contact", "Contact S Square", "CONTACT / COIMBATORE", 11, bg=BLACK, dark=True)
+    page_start(c, "contact", "Contact S Square", "CONTACT / COIMBATORE", 8, bg=BLACK, dark=True)
     logo(c, MARGIN, 68, 178, dark=True)
     label(c, "S SQUARE ENGINEERING SERVICES", MARGIN, 136, LIME, 5.9)
     para(c, "Start with the drawing, the model or the product family.", MARGIN, 151, 310, size=20, leading=23, ink=WHITE, font=FONT_BOLD)
-    para(c, "For a custom component, share the specification. For a branded range, share the manufacturer, product family and model / code.", MARGIN, 208, 325, size=8.4, leading=11.7, ink="#D1D9DF")
+    para(c, "For a custom component, share a drawing, model or sample and tell us what the part needs to do.", MARGIN, 208, 325, size=8.4, leading=11.7, ink="#D1D9DF")
 
     label(c, "CALL", MARGIN, 280, LIME, 5.8)
     text(c, PHONE, MARGIN, 297, 11.5, WHITE, FONT_BOLD)
@@ -934,15 +752,15 @@ def page_contact(c: canvas.Canvas) -> None:
     c.linkURL(WHATSAPP_URL, (qx, H - qt - qh, qx + qw, H - qt), relative=0, thickness=0)
 
     box(c, 352, 364, 207, 154, BLACK_2, "#454C55")
-    label(c, "CATALOGUE RANGES", 366, 379, LIME, 5.5)
-    refs = ["S Square custom components", "Bichamp cutting products", "Pidilite industrial range"]
+    label(c, "S SQUARE COMPONENTS", 366, 379, LIME, 5.5)
+    refs = ["Rubber parts and seals", "Steel parts and structures", "Aluminium profiles and components"]
     for i, value in enumerate(refs):
         dot(c, 369, 401 + i * 28, 2, [LIME, COBALT, ORANGE][i])
         para(c, value, 379, 397 + i * 28, 163, size=6.8, leading=8.8, ink=WHITE)
 
     para(
         c,
-        "Brand and product references are attributed to the brochures supplied for this catalogue. Confirm current range, supply scope, specifications, TDS / SDS and image-use permission before publication or order.",
+        "This catalogue summarizes S Square's supplied company profile. Product scope, materials, inspection expectations and delivery are agreed for each project. Confirm permission before reusing profile images.",
         MARGIN,
         602,
         CONTENT_W,
@@ -959,8 +777,8 @@ def build(output: Path) -> None:
     c = canvas.Canvas(str(output), pagesize=A4, pageCompression=1)
     c.setTitle("S Square Engineering Services | Industrial Product Catalogue")
     c.setAuthor("S Square Engineering Services")
-    c.setSubject("Custom components, sawing products, industrial adhesives and maintenance products")
-    c.setKeywords("S Square, rubber, steel, aluminium, Bichamp, Pidilite, industrial")
+    c.setSubject("Custom rubber, steel and aluminium components")
+    c.setKeywords("S Square, rubber, steel, aluminium, custom components, Coimbatore")
     c.setCreator("S Square Engineering Services")
 
     cover(c)
@@ -968,10 +786,7 @@ def build(output: Path) -> None:
     page_rubber(c)
     page_steel(c)
     page_aluminium(c)
-    page_bichamp_band(c)
-    page_bichamp_circular(c)
-    page_pidilite_adhesives(c)
-    page_pidilite_maintenance(c)
+    page_process(c)
     page_enquiry(c)
     page_contact(c)
     c.save()
